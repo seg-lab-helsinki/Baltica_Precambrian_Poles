@@ -17,7 +17,7 @@ MASTER_CANDIDATES = [
     REPO / "Baltica_poles.xlsx",
 ]
 
-REF_LAT = 64.0
+REF_LAT = 44.0
 REF_LON = 28.0
 
 def find_master_file():
