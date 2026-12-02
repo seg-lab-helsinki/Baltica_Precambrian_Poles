@@ -1,357 +1,232 @@
 #!/usr/bin/env python3
-"""
-Build data/Baltica_poles.csv from the manuscript/source Table 1 Excel file.
+"""Export the final Table 1, including its pole codes and terrane sections.
 
-Input expected in the repository:
-    data/Table1_Salminen_etal_2027.xlsx
+Default input: data/Table1_Salminen_etal_2027.xlsx
+Output:        data/Baltica_poles.csv (UTF-8 BOM, semicolon-separated)
 
-Output generated for the webpage:
-    data/Baltica_poles.csv
-
-This file is used by the pole compilation page, interactive map, and
-pole-assessment pages. It keeps the webpage table synchronized with Table 1.
+Coordinate policy is intentionally unchanged from the supplied script:
+use the complete Clat/Clong pair where available, otherwise PLAT/PLONG.
+The unnamed, polarity-inverted columns are NOT used without approval.
+Missing numerical age bounds remain blank, not zero-width uncertainties.
+Rockname, Nominal age_Ma and Grade are retained as requested. Unit, Age_Ma
+and Rating contain the same values for compatibility with existing scripts.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import math
 import re
 from pathlib import Path
-from typing import Iterable
 
 import pandas as pd
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = REPO_ROOT / "data"
-INPUT_XLSX = DATA_DIR / "Table1_Salminen_etal_2027.xlsx"
-OUTPUT_CSV = DATA_DIR / "Baltica_poles.csv"
-
-SHEET_CANDIDATES = ["Table 1", "Table1", "table 1", "Sheet1"]
-
+INPUT_XLSX = REPO_ROOT / "data" / "Table1_Salminen_etal_2027.xlsx"
+OUTPUT_CSV = REPO_ROOT / "data" / "Baltica_poles.csv"
+KEEP_GRADES = {"A", "B", "C+"}
 OUTPUT_COLUMNS = [
-    "Code",
-    "ROCKNAME",
-    "nominal age",
-    "SLAT",
-    "SLONG",
-    "PLAT",
-    "PLONG",
-    "A95",
-    "Grade",
-    "Pole Ref",
+    "Code", "Rockname", "Nominal age_Ma", "S_LAT", "S_LONG",
+    "P_LAT", "P_LONG", "A95", "Grade", "Reference",
+    "Terrane", "Unit", "Age_Ma", "Rating", "age_min", "age_max",
+    "Age_text", "Coordinate_source",
 ]
 
-KEEP_GRADES = {"A", "B", "C+"}
 
-
-def clean_text(value: object) -> str:
-    """Return a safe, single-line text string."""
-    if value is None:
+def clean_text(value):
+    if value is None or pd.isna(value):
         return ""
-    if isinstance(value, float) and math.isnan(value):
-        return ""
-    text = str(value).strip()
-    if text.lower() in {"nan", "none", "<na>"}:
-        return ""
-    text = re.sub(r"\s+", " ", text)
-    return text
+    return re.sub(r"\s+", " ", str(value)).strip()
 
 
-def clean_number(value: object) -> float | None:
-    """
-    Convert a table cell to a float.
+def normalize_header(value):
+    text = clean_text(value).lower().replace("_", " ")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", text)).strip()
 
-    Also handles coordinate ranges such as:
-        21--27
-        21-27
-        21–27
 
-    For ranges, the midpoint is used.
-    Example: 21--27 -> 24
-    """
-    if value is None:
+def clean_number(value):
+    if not clean_text(value):
         return None
-
-    if isinstance(value, (int, float)):
-        if isinstance(value, float) and math.isnan(value):
-            return None
-        return float(value)
-
-    text = clean_text(value)
-    if text == "":
-        return None
-
-    text = text.replace(",", ".")
-    text = text.replace("–", "-").replace("—", "-").replace("−", "-")
-
-    # Direct numeric value
+    text = clean_text(value).replace(",", ".")
+    text = text.replace("−", "-").replace("–", "-").replace("—", "-")
     try:
-        return float(text)
+        number = float(text)
     except ValueError:
-        pass
-
-    # Special case: range written as 21--27, 21-27, 21–27
-    range_match = re.match(r"^\s*([+-]?\d+(?:\.\d+)?)\s*-+\s*([+-]?\d+(?:\.\d+)?)\s*$", text)
-    if range_match:
-        a = float(range_match.group(1))
-        b = float(range_match.group(2))
-        return (a + b) / 2.0
-
-    # Mixed text: extract numbers and use the first one
-    nums = re.findall(r"[+-]?\d+(?:\.\d+)?", text)
-    if len(nums) == 1:
-        return float(nums[0])
-
-    return None
-
-def fmt_number(value: float | None) -> str:
-    """Format numeric values compactly for the CSV."""
-    if value is None:
-        return ""
-    if abs(value - round(value)) < 1e-10:
-        return str(int(round(value)))
-    return (f"{value:.10g}").rstrip("0").rstrip(".")
+        # Retain the previous script's midpoint convention for explicit ranges.
+        match = re.fullmatch(r"\s*([+-]?\d+(?:\.\d+)?)\s*-+\s*([+-]?\d+(?:\.\d+)?)\s*", text)
+        if not match:
+            raise ValueError(f"Not an unambiguous number: {value!r}")
+        number = (float(match[1]) + float(match[2])) / 2
+    if not math.isfinite(number):
+        raise ValueError(f"Non-finite number: {value!r}")
+    return number
 
 
-def normalize_header(value: object) -> str:
-    text = clean_text(value).lower()
-    text = text.replace("˚", "°")
-    text = text.replace("_", " ")
-    text = re.sub(r"[^a-z0-9°+#]+", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+def fmt_number(number):
+    return "" if number is None else format(number, ".12g")
 
 
-def normalize_grade(value: object) -> str:
-    grade = clean_text(value).upper().replace(" ", "")
-    grade = grade.replace("−", "-")
-
-    if grade.startswith("A"):
-        return "A"
-    if grade.startswith("B"):
-        return "B"
-    if grade.startswith("C") and "D" not in grade:
-        return "C+"
-    if grade == "D" or "D" in grade:
-        return "D"
-
-    return ""
-
-
-def find_header_row(raw: pd.DataFrame) -> int:
-    """Find the row containing Table 1 column headers."""
-    max_rows = min(20, len(raw))
-
-    for i in range(max_rows):
-        row = [normalize_header(x) for x in raw.iloc[i].tolist()]
-
-        has_Code = "Code" in row
-        has_rock = any(x in row for x in ["ROCKNAME", "rock name", "unit"])
-        has_age = any("nominal age" in x or x == "age" or x == "age ma" for x in row)
-        has_pole = any(x in row for x in ["plat", "plong", "clat", "clong"])
-
-        if has_Code and has_rock and has_age and has_pole:
-            return i
-
-    raise RuntimeError("Could not detect the Table 1 header row. Check the Excel file/header names.")
-
-
-def pick_column(columns: Iterable[str], candidates: list[str], required: bool = True) -> str | None:
-    """Find a dataframe column by normalized candidate names."""
-    normalized = {normalize_header(c): c for c in columns}
-
-    for cand in candidates:
-        key = normalize_header(cand)
-        if key in normalized:
-            return normalized[key]
-
+def pick_column(columns, candidates, required=True):
+    lookup = {normalize_header(column): column for column in columns}
+    for candidate in candidates:
+        if normalize_header(candidate) in lookup:
+            return lookup[normalize_header(candidate)]
     if required:
-        raise RuntimeError(
-            "Missing required column. Tried: "
-            + ", ".join(candidates)
-            + ". Available columns: "
-            + ", ".join(map(str, columns))
-        )
-
+        raise RuntimeError(f"Missing column: {candidates}. Found: {list(columns)}")
     return None
 
 
-def read_table1() -> pd.DataFrame:
-    if not INPUT_XLSX.exists():
+def find_header_row(raw):
+    for index in range(min(25, len(raw))):
+        fields = {normalize_header(value) for value in raw.iloc[index]}
+        has_identity = bool(fields & {"code", "pole code", "terrane", "block", "craton"})
+        has_unit = bool(fields & {"rockname", "rock name", "unit"})
+        has_age = bool(fields & {"nominal age", "age nominal", "age ma", "age"})
+        has_pole = bool(fields & {"plat", "p lat", "pole latitude"})
+        if has_identity and has_unit and has_age and has_pole:
+            return index
+    raise RuntimeError("Could not find a Code/Terrane, ROCKNAME, nominal age, PLAT header row.")
+
+
+def read_table1(path=INPUT_XLSX):
+    path = Path(path)
+    if not path.is_file():
         raise FileNotFoundError(
-            f"Input file not found: {INPUT_XLSX}\n"
-            "Upload/rename the source Table 1 file to data/Table1_Salminen_etal_2027.xlsx"
+            f"Missing source: {path}\n"
+            "Upload the final workbook to data/ under the exact filename "
+            "Table1_Salminen_etal_2027.xlsx, replacing the older workbook."
         )
+    with pd.ExcelFile(path) as workbook:
+        candidates = ["Table 1 FINAL", "Table 1", "Table1", "table 1", "Sheet1"]
+        sheet = next((name for name in candidates if name in workbook.sheet_names), workbook.sheet_names[0])
+        raw = pd.read_excel(workbook, sheet_name=sheet, header=None, dtype=object)
+    header_index = find_header_row(raw)
+    # Omit unnamed columns: in this source they hold unapproved polarity variants.
+    positions = [position for position, value in enumerate(raw.iloc[header_index]) if clean_text(value)]
+    headers = [clean_text(raw.iat[header_index, position]) for position in positions]
+    if len({normalize_header(header) for header in headers}) != len(headers):
+        raise RuntimeError("Duplicate named column headers. Please make them unique.")
+    frame = raw.iloc[header_index + 1:, positions].copy()
+    frame.columns = headers
+    frame = frame.dropna(how="all")
+    # Keep Excel row numbers for actionable validation errors.
+    frame.index = frame.index + 1
+    print(f"Read {path.name}; sheet '{sheet}'; header at Excel row {header_index + 1}.")
+    return frame
 
-    xls = pd.ExcelFile(INPUT_XLSX)
-    sheet_name = next((s for s in SHEET_CANDIDATES if s in xls.sheet_names), xls.sheet_names[0])
 
-    raw = pd.read_excel(INPUT_XLSX, sheet_name=sheet_name, header=None, dtype=object)
+def build_baltica_poles(frame):
+    columns = frame.columns
+    code = pick_column(columns, ["Code", "Pole code"])
+    terrane = pick_column(columns, ["Terrane", "Block", "Craton"], required=False)
+    unit = pick_column(columns, ["ROCKNAME", "Rock name", "Unit"])
+    age = pick_column(columns, ["nominal age", "Age nominal", "Age_Ma", "Age Ma", "Age"])
+    age_text = pick_column(columns, ["Age (Ma)", "Age text"], required=False)
+    age_low = pick_column(columns, ["lomagage", "lowmagage", "age_min", "Age low"], required=False)
+    age_high = pick_column(columns, ["himagage", "highmagage", "age_max", "Age high"], required=False)
+    grade = pick_column(columns, ["Grade", "Rating"])
+    site_lat = pick_column(columns, ["SLAT", "S_LAT", "SLAT°N", "site latitude", "site lat"])
+    site_lon = pick_column(columns, ["SLONG", "S_LONG", "SLONG°E", "site longitude", "site lon"])
+    pole_lat = pick_column(columns, ["PLAT", "P_LAT", "Pole latitude"])
+    pole_lon = pick_column(columns, ["PLONG", "P_LONG", "Pole longitude"])
+    corrected_lat = pick_column(columns, ["Clat", "Corrected latitude", "Corrected lat"], required=False)
+    corrected_lon = pick_column(columns, ["Clong", "Corrected longitude", "Corrected long"], required=False)
+    a95 = pick_column(columns, ["A95", "Alpha95"])
+    reference = pick_column(columns, ["Pole ref", "Reference", "References", "Authors"])
 
-    header_idx = find_header_row(raw)
-    header = [clean_text(x) for x in raw.iloc[header_idx].tolist()]
-
-    df = raw.iloc[header_idx + 1 :].copy()
-    df.columns = header
-    df = df.dropna(how="all")
-    df = df.loc[:, [c for c in df.columns if clean_text(c) != ""]]
-
-    print(f"Read {INPUT_XLSX.name}, sheet '{sheet_name}', header row {header_idx + 1}")
-    print(f"Rows after removing empty rows: {len(df)}")
-
-    return df
-
-
-def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
-    cols = list(df.columns)
-
-    c_Code = pick_column(cols, ["Code", "Block", "Craton"])
-    c_unit = pick_column(cols, ["ROCKNAME", "Rock name", "ROCKNAME"])
-    c_age = pick_column(cols, ["nominal age", "Age nominal", "nominal age", "Age Ma", "Age"])
-
-    c_age_low = pick_column(
-        cols,
-        ["lomagage", "lowmagage", "Age low", "age_min", "young age"],
-        required=False,
-    )
-
-    c_age_high = pick_column(
-        cols,
-        ["himagage", "highmagage", "Age high", "age_max", "old age"],
-        required=False,
-    )
-
-    c_grade = pick_column(cols, ["Grade", "Rating"])
-
-    c_slon = pick_column(
-        cols,
-        ["SLONG", "SLONG", "SLONG°E", "site lon", "site longitude"],
-    )
-
-    c_slat = pick_column(
-        cols,
-        ["SLAT", "SLAT", "SLAT°N", "site lat", "site latitude"],
-    )
-
-    # Use corrected pole coordinates if Table 1 has them; otherwise use PLAT/PLAT.
-    c_plat = pick_column(
-        cols,
-        ["Clat", "CLAT", "Corrected lat", "Corrected latitude"],
-        required=False,
-    )
-
-    c_plon = pick_column(
-        cols,
-        ["Clong", "CLONG", "Corrected long", "Corrected longitude"],
-        required=False,
-    )
-
-    c_plat_orig = pick_column(cols, ["PLAT", "Plat", "PLAT", "Pole latitude"])
-    c_plon_orig = pick_column(cols, ["PLAT", "Plong", "PLONG", "Pole longitude"])
-
-    c_a95 = pick_column(cols, ["A95", "a95", "Alpha95", "alpha95"])
-    c_ref = pick_column(cols, ["Pole ref", "Pole Ref", "Pole Refs", "Authors"], required=False)
-
-    rows: list[dict[str, str]] = []
-
-    for _, r in df.iterrows():
-        Code = clean_text(r[c_Code])
-        unit = clean_text(r[c_unit])
-        rating = normalize_grade(r[c_grade])
-
-        if rating not in KEEP_GRADES:
+    current_terrane = ""
+    rows, errors, excluded = [], [], []
+    for excel_row, row in frame.iterrows():
+        pole_code = clean_text(row[code])
+        rock = clean_text(row[unit])
+        raw_grade = clean_text(row[grade]).upper().replace(" ", "")
+        # For grouped final tables, the section name is in the Code column.
+        if not terrane and pole_code and not rock and not raw_grade and not clean_text(row[age]):
+            current_terrane = pole_code
             continue
-
-        age = clean_number(r[c_age])
-        if age is None:
+        if not rock:
+            if pole_code or raw_grade:
+                errors.append(f"Excel row {excel_row}: pole row has no ROCKNAME.")
             continue
-
-        age_low = clean_number(r[c_age_low]) if c_age_low else None
-        age_high = clean_number(r[c_age_high]) if c_age_high else None
-
-        age_values = [x for x in [age_low, age_high] if x is not None]
-        age_min = min(age_values) if age_values else age
-        age_max = max(age_values) if age_values else age
-
-        s_lon = clean_number(r[c_slon])
-        s_lat = clean_number(r[c_slat])
-
-        p_lat = clean_number(r[c_plat]) if c_plat else None
-        p_lon = clean_number(r[c_plon]) if c_plon else None
-
-        if p_lat is None:
-            p_lat = clean_number(r[c_plat_orig])
-
-        if p_lon is None:
-            p_lon = clean_number(r[c_plon_orig])
-
-        if p_lon is not None:
-            p_lon = p_lon % 360
-
-        a95 = clean_number(r[c_a95])
-        ref = clean_text(r[c_ref]) if c_ref else ""
-
-        if (
-            not Code
-            or not unit
-            or s_lon is None
-            or s_lat is None
-            or p_lon is None
-            or p_lat is None
-            or a95 is None
-        ):
-            # Skip incomplete rows because they cannot be mapped/rebuilt reliably.
+        if raw_grade not in KEEP_GRADES:
+            if raw_grade == "D":
+                excluded.append(f"row {excel_row}: {pole_code or '(uncoded)'} {rock} (D)")
+            else:
+                errors.append(f"Excel row {excel_row}: unrecognized grade {raw_grade!r}; expected A/B/C+/D.")
             continue
+        section = clean_text(row[terrane]) if terrane else current_terrane
+        try:
+            if not pole_code or not section:
+                raise ValueError("a retained pole needs a Code and a Terrane/section")
+            nominal = clean_number(row[age])
+            slat, slon = clean_number(row[site_lat]), clean_number(row[site_lon])
+            plat, plon = clean_number(row[pole_lat]), clean_number(row[pole_lon])
+            clat = clean_number(row[corrected_lat]) if corrected_lat else None
+            clon = clean_number(row[corrected_lon]) if corrected_lon else None
+            if (clat is None) != (clon is None):
+                raise ValueError("Clat and Clong must be supplied as a complete pair")
+            coordinate_source = "Clat/Clong" if clat is not None else "PLAT/PLONG"
+            if clat is not None:
+                plat, plon = clat, clon
+            uncertainty = clean_number(row[a95])
+            if any(value is None for value in (nominal, slat, slon, plat, plon, uncertainty)):
+                raise ValueError("missing nominal age, sampling/pole coordinates, or A95")
+            if not (nominal >= 0 and -90 <= slat <= 90 and -90 <= plat <= 90 and 0 <= uncertainty <= 180):
+                raise ValueError("age, latitude or A95 is outside its valid range")
+            if not (-360 <= slon <= 360 and -360 <= plon <= 360):
+                raise ValueError("longitude is outside -360 to 360 degrees")
+            low = clean_number(row[age_low]) if age_low else None
+            high = clean_number(row[age_high]) if age_high else None
+            if (low is not None and low > nominal) or (high is not None and high < nominal):
+                raise ValueError("explicit age bounds do not bracket nominal age")
+            ref = clean_text(row[reference])
+            if not ref:
+                raise ValueError("missing pole reference")
+            rows.append({
+                "Code": pole_code, "Terrane": section, "Unit": rock,
+                "Age_Ma": fmt_number(nominal), "age_min": fmt_number(low), "age_max": fmt_number(high),
+                "Rating": raw_grade, "S_LONG": fmt_number(slon), "S_LAT": fmt_number(slat),
+                "P_LONG": fmt_number(plon % 360), "P_LAT": fmt_number(plat), "A95": fmt_number(uncertainty),
+                "Reference": ref, "Age_text": clean_text(row[age_text]) if age_text else "",
+                "Coordinate_source": coordinate_source,
+            })
+        except ValueError as exc:
+            errors.append(f"Excel row {excel_row} ({pole_code}): {exc}")
+    if errors:
+        raise RuntimeError("Export stopped; no CSV was written:\n" + "\n".join(errors))
+    result = pd.DataFrame(rows)
+    if result.empty:
+        raise RuntimeError("No A/B/C+ poles found.")
+    # Keep both the requested names and the names expected by existing readers.
+    result["Rockname"] = result["Unit"]
+    result["Nominal age_Ma"] = result["Age_Ma"]
+    result["Grade"] = result["Rating"]
+    result = result[OUTPUT_COLUMNS]
+    if result["Code"].str.casefold().duplicated().any():
+        raise RuntimeError("Duplicate pole codes; no CSV was written.")
+    result["_age"] = pd.to_numeric(result["Age_Ma"])
+    result = result.sort_values(["_age", "Terrane", "Code"], kind="stable").drop(columns="_age").reset_index(drop=True)
+    for entry in excluded:
+        print("Excluded:", entry)
+    return result
 
-        rows.append(
-            {
-                "Code": Code,
-                "ROCKNAME": unit,
-                "nominal age": fmt_number(age),
-                "age_min": fmt_number(age_min),
-                "age_max": fmt_number(age_max),
-                "Rating": rating,
-                "SLONG": fmt_number(s_lon),
-                "SLAT": fmt_number(s_lat),
-                "PLONG": fmt_number(p_lon),
-                "PLAT": fmt_number(p_lat),
-                "A95": fmt_number(a95),
-                "Grade": fmt_number(Grade),
-                "Pole Ref": ref,
-            }
-        )
 
-    out = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
-
-    out["_sort_age"] = pd.to_numeric(out["nominal age"], errors="coerce")
-    out = out.sort_values(["_sort_age", "Code", "ROCKNAME"])
-    out = out.drop(columns=["_sort_age"])
-
-    return out
-
-
-def main() -> None:
-    df = read_table1()
-    out = build_baltica_poles(df)
-
-    if out.empty:
-        raise RuntimeError("No A/B/C+ poles were exported. Check Grade/coordinate columns in Table 1.")
-
-    OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
-
-    out.to_csv(
-        OUTPUT_CSV,
-        sep=";",
-        index=False,
-        encoding="utf-8-sig",
-        quoting=csv.QUOTE_MINIMAL,
-    )
-
-    print(f"Saved {len(out)} poles to {OUTPUT_CSV}")
-    print("Grade counts:")
-    print(out["Rating"].value_counts().to_string())
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=INPUT_XLSX)
+    parser.add_argument("--output", type=Path, default=OUTPUT_CSV)
+    args = parser.parse_args()
+    result = build_baltica_poles(read_table1(args.input))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    result.to_csv(args.output, sep=";", index=False, encoding="utf-8-sig", quoting=csv.QUOTE_MINIMAL)
+    print(f"Saved {len(result)} A/B/C+ poles to {args.output}")
+    print("Terranes:", result["Terrane"].value_counts().to_dict())
+    print("Grades:", result["Rating"].value_counts().to_dict())
+    print("Coordinates: Clat/Clong where available, otherwise PLAT/PLONG. No polarity inversions applied.")
+    if result[["age_min", "age_max"]].eq("").any().any():
+        print("NOTE: Missing explicit numerical age bounds are blank. Age_text retains the supplied age descriptions.")
 
 
 if __name__ == "__main__":
