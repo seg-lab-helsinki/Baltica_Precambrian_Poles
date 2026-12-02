@@ -1,60 +1,60 @@
-﻿Terrane;Unit;Age_Ma;age_min;age_max;Rating;S_LONG;S_LAT;P_LONG;P_LAT;A95;Reference
-Baltica;MEAN Vendian sediments;555.5;555;556;A;40;65.5;299.7;41.9;9.9;"Popov et al 2002, 2005; Iglesia Llanos 2005; Fedorova et al 2014"
-Baltica;Chernokamenskay group sediments -C;557;544;570;B;58.4;58.5;308.1;19.7;6;Fedorova, N.M., Levashova, N.M., Meert, J.G., Maslov, A.V., Krupenin, M.T.
-Baltica-Urals;Zigan HTC thin beds;566;561;571;B;56.7;54.4;142.1;-22.8;10.7;Bazhenov, M.L., Levashova, N.M., Meert, J.G., Golovanova, I.V., Danukalov, K.N., Fedorova, N.M.
-Baltica-Urals;Zigan formation clastic rocks -C;566;561;571;B;56.7;53.7;140.2;-20.8;4.1;Levashova, N.M., Bazhenov, M.L., Meert, J.G., Kuznetsov, N.B., Golovanova, I.V., Danukalov, K.N., Fedorova, N.M.
-Baltica;Volhyn lavas;570.5;561;580;B;26.04;51.23;4.4;19.8;28.3;Elming,S.-Å., Kravchenko,S.N., Layer,P., Rusakov,O.M., Glevasskaya,A.M., Mikhailova,N.P., Bachtadse,V.
-Baltica;Basu formation (precise);571;568;575;B;56.9;53.9;190.8;-7;3.8;Levashova, N.V., Bazhenov, M.L., Meert, J.G., Danukalov, K.N., Golovanova, I.V., Kuznetsov, N.B., Fedorova, N.M.
-Baltica;Basu-Kukkarauk formation -C;571;568;575;B;57;54;192.4;-8.6;5.8;Golovanova, I.V., Danukalov, K.N., Kozlov, V.I., Puchkov, V.N., Pavlov, V.E., Gallet, Y., Levashova, N.M., Sirota, G.S., Khairullin, R.R., Bazhenov, M.L.
-Baltica;Egersund dykes;616;613;619;A;5.9;58.8;89;20.8;7.6;Xue, Y., Domeier, M., Silkoset, P.,Gallo,L. C., Tonti‐Filippini, J. A. D., & Walderhaug, H. J.
-Baltica;Bakeevo formation;640;630;650;B;58.16;54.94;308.8;51.5;5.9;Lubnina,N.V., Pisarevsky, S. A., Puchkov, V.N., Kozlov, V.I., Sergeeva, N.D.
-Baltica;Kurgashlya formation;680;640;720;B;57.53;53.32;334.2;59.8;5.3;Lubnina,N.V., Pisarevsky, S. A., Puchkov, V.N., Kozlov, V.I., Sergeeva, N.D.
-Baltica;Hunnedalen Dykes;848;821;875;C+;7;58.900002;222;-41;15.6;Walderhaug,H.J., Torsvik,T.H., Eide,E.A., Sundvoll,B., Bingen,B.
-Baltica;MEAN Katav Formation;850;800;1000;B;57.5;54.5;164.6;43.7;6.9;"5-locality mean of two studies: Pavlov+Gallet 2010; and Golovanova+23"
-Baltica;Southwestern Telemark lithotectonic unit;900;839;963;C+;7.4;58.5;209.4;-46.2;12;Kulakov, Slagstad, Ganerod, Torsvik
-Baltica;MEAN Rogaland igneous cx;902.5;870;935;B;6.1;58.5;213.1;-38.9;4.2;"Brown & McEnroe 2004; Walderhaug et al. 2007; Brown + McEnroe, 2015; Brown et al. 2024"
-Baltica;Bratton and Algon Igneous Rocks;916;905;927;B;11.7247;57.920399;249;5;3.872983346;Stearn,J.E.F., Piper,J.D.A.
-Baltica;Blekinge-Dalarna dykes/ Group A;943;935;951;A;13.6;59.5;239.6;-2.5;5.8;Gong, Z., Evans, D.A.D., Elming, S.-Å., Söderlund, U., Salminen M.J., (icluden results from Elming et al 2014)
-Baltica;Dykes of central and southern Sweden;945;935;955;A;14.2;58.4;240.7;-0.9;6.7;Elming, S-Ã…., Pisarevsky, S.A., Layer, P., Bylund, G.
-Baltica;Blekinge-Dalarna dykes/ Group B;971;964;978;C+;13.6;61.2;230.4;-27;14.9;Gong, Z., Evans, D.A.D., Elming, S.-Å., Söderlund, U., Salminen M.J.,
-Baltica;Central Telemark lithotectonic unit;1000;948;1028;C+;8.1;59.4;229.8;-17.4;6.5;Kulakov, Slagstad, Ganerod, Torsvik
-Baltica;Laanila-Ristijarvi Dykes;1043.5;992;1095;B;28.1;68.699997;212.199997;-2.1;13.8;Mertanen,S., Pesonen,L.J., Huhma,H.
-Baltica;Bamble lithotectonic unit;1090;1040;1105;C+;9.4;58.9;218.4;-6.6;6.1;Kulakov, Slagstad, Ganerod, Torsvik
-Baltica;Salla Dyke (width 60-100 m);1122;1119;1127;B;28.8;66.8;111.6;70.6;8.099382693;Salminen, J., Pesonen, L.J., Mertanen, S., Vuollo, J.,
-Baltica;MEAN post-Jotnian intrusions;1258;1246;1270;A;17.41;62.56;160.5;-2.2;3.2;"Elming & Mattsson 2001 (+ several previous studies listed); Salminen et al. 2023"
-Baltica;Bornholm Group I dykes;1326;1316;1336;A;14.7;55.2;166;5;6.6;Luoto, Salminen, Obst
-Baltica;Mashak suite;1375.5;1366;1385;B;57;54;193;1.8;14.8;Lubnina, N.V.
-Baltica;Lake Ladoga basalt/ sill/ dykes;1452;1440;1464;A;31.2;61.5;177.1;15.2;5.5;Lubnina, N.V., Mertanen, S., SÃ¶derlund, U., Bogdanova, S., Vasilieva, T.I., Frank-Kamenetsky, D.
-Baltica;Western Dalarna intrusions;1465;1459;1478;A;14.5;60.8;177.8;26.1;4.2;Gong et al.
-Baltica;MEAN Bunkris/Glysjon/Oje (delete/ see comment);1469;1460;1478;B;13.5;61.5;179.8;28.3;13.2;"Checked in Kringler. LULEÅ WORKING GROUP MEAN (Mulder, 1971; Bylund 1985; Piper 1992a; Piper and Smith, 1980) (age: Söderlund et al. 2005)"
-Baltica;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1499;1491;1519;A;17;62;190.1;12.7;10.2;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.
-Baltica;Ragunda Formation;1506;1493;1519;B;16.1;63.299999;166.600006;51.599998;7.122499561;Piper,J.D.A.
-Baltica;Ragunda dykes + rapakivi (group 2);1510;1493;1519;A;17;62;164.2;55.6;7.8;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.
-Baltica;Satakunta dyke swarm -C;1578;1566;1590;A;21.5;62;188.1;29.3;6.6;Salminen, J., Mertanen, S., Evans, D.A.D.
-Baltica;Åland dyke swarm;1578;1566;1590;A;20;60;192.9;24.1;3.3;Salminen, J.M., Klein, R., Mertanen, S., Pesonen, L.J., Fröjdö, S., Mänttäri, I., Eklund, O
-Baltica;Hoting basic dykes;1614;1590;1638;B;16.2;64.2;146.7;21.9;13.7;Elming, S.Å., Moakhar, M.O., Layer, P and Donadini, F. INCLUDES data from Elming et al 2004. GFF
-Baltica;Häme + E-W Satakunta;1642;1633;1661;A;24;61;209.1;26.3;10.9;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.,
-Baltica;Häme dyke swarm;1647;1633;1661;B;25.1;61.4;209.8;23.6;14.7;Salminen, J., Klein, R., Veikkolainen, T., Mertanen, S., Mänttäri, I.
-Baltica;Turinge gabbro-diabase;1700;1696;1704;A;15;63;220.2;51.6;4.8;Elming, Layer, Söderlund
-Baltica-Sarmatia;Volyn-Dniestr-Bug intrusions E;1722;1710;1734;B;29.6;50;163.2;10.7;10.2;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.
-Baltica;MEAN Ropruchey sill;1751;1748;1754;B;35.3;61.4;217;39.1;8.6;Fedotova,M.A., Khramov,A.N., Pisakin,B.N., Priyatkin,A.A.
-Baltica-Sarmatia;Volyn-Dniestr-Bug intrusions C+D;1755;1740;1770;A;28.6;50.6;169.1;26.5;3.9;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.
-Baltica;Shoksha Sandstones;1775;1750;1800;B;33.799999;61.299999;221.7;46.8;3.99374511;Pisarevsky, S.A., Sokolov, S.J.
-Baltica;Småland intrusives -C;1776.5;1769;1784;B;15.7;57.1;182.7;45.7;8;Pisarevsky, S., Bylund, G.
-Baltica;Hoting gabbro;1786;1776;1796;A;16.2;64.2;233.3;43;10.9;Elming, S.Å., Moakhar, M.O., Layer, P and Donadini, F.
-Baltica-Fennoscandia;Lake Ladoga/ Mean intr. & dykes/ A;1800;1744;1819;B;30;61.3;229.1;50.9;7.2;Mertanen, S., Eklund, O., Shebanov, A., Frank-Kamenetsky, D.
-Baltica-Fennoscandia;Notträsk gabbro;1806;1800;1812;C+;21.83;65.83;216.2;43.5;6.1;Elming
-Baltica-Fennoscandia;Eastern Murmansk sills;1860;1856;1870;B;38.2;68.5;234.7;54.7;5.2;Veselovskiy et al.
-Baltica-Fennoscandia;Keuruu dykes;1869;1859;1879;B;24.7;62.3;230.9;45.7;5.5;Klein, R., Pesonen, L.J., Mänttäri, I., Heinonen, J.S.
-Baltica-Fennoscandia;Svecofennian gabbro intrusions;1885;1875;1891;B;25.08;63.9;237.5;46.9;3.5;Luoto, T., Salminen, J., Mertanen, S., Elming, S.-Å-, Pesonen, L.J.
-Baltica-Kola;Tsuomasvarri Gabbro-Diorite Intrusion;1931;1929;1933;B;28.299999;69.900002;247.300003;40.200001;6.015812497;Mertanen,S., Pesonen,L.J.
-Baltica-Karelia;Onega 1975 Ma Intrusions;1976;1967;1985;A;34;62.1;101.5;44.4;6.3;Lubnina, N.V., Pisarevsky, S.A., Stepanova, A.V., Bogdanova, S.V., Sokolov, S.J.
-Baltica-Sarmatia;Volyn-Dniestr-Bug intrusions B;2000;1990;2010;B;27.4;50.9;140.4;64.4;12.7;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.
-Baltica-Kola;Kuetsyarvi Formation;2060;2052;2068;B;29.5;69.5;300.8;24.7;16.40426774;Torsvik, T.H. and Meert, J.
-Baltica-Sarmatia;Volyn-Dniestr-Bug intrusions A-group;2061;2041;2081;B;29.8;49.6;182.9;15.7;13.7;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.
-Baltica-Karelia;Varpaisjärvi dolerites & basement;2295;2290;2300;B;27.8;63.4;262.3;-17.4;9.8;Mertanen, S., Hölttä, P., Pesonen, L.J., Paavola, J.,
-Baltica-Karelia;Taivalkoski 2.3 Ga dyke;2339;2321;2357;C+;28.1;65.5;257.3;20.4;6.3;Salminen, J., Halls, H.C., Mertanen, S., Pesonen, L.J., Vuollo, J., SÃ¶derlund, U.
-Baltica-Karelia;Kivakka intrusion;2443;2438;2448;B;30.6;65;253.7;-16.6;7.6;Lubnina, N., Bychkov, A.V., Tarasov, N.A., Osadchii, V.O., Miklyaeva, E.P.
-Baltica-Karelia;Karelian Dykes;2446;2441;2451;B;30.700001;66;278.700012;-19.9;6.1;Mertanen,S., Halls,H.C., Vuollo,J.I., Pesonen,L.J., Stepanov,V.S.
-Baltica-Karelia;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes;2449;2448;2450;B;36.05;61.94;68.5;14.3;9.279547403;"Sherbakova et al 2017; Mertanen, S., Vuollo, J.I., Huhma, H., Arestova N.A., Kovalenko, A."
-Baltica-Karelia;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;2511;2448;2512;B;36.05;61.94;221.9;26.2;4.949747468;"Sherbakova et al 2017; Mertanen, S., Vuollo, J.I., Huhma, H., Arestova N.A., Kovalenko, A."
+﻿Code;Rockname;Nominal age_Ma;S_LAT;S_LONG;P_LAT;P_LONG;A95;Grade;Reference;Terrane;Unit;Age_Ma;Rating;age_min;age_max;Age_text;Coordinate_source
+B1;MEAN Vendian sediments*;555.5;65.5;40;41.9;299.7;9.9;A;"Popov et al 2002, 2005; Iglesia Llanos 2005; Fedorova et al 2014";Baltica;MEAN Vendian sediments*;555.5;A;;;555.5±0.3, 552.9±5.6, 555.3±4.2, 560.5±4.9;Clat/Clong
+B2;Chernokamenskay group sediments -C*;557;58.5;58.4;19.7;308.1;6;B;Fedorova, N.M., Levashova, N.M., Meert, J.G., Maslov, A.V., Krupenin, M.T.;Baltica;Chernokamenskay group sediments -C*;557;B;;;557 ± 13;Clat/Clong
+B3;Zigan formation clastic rocks -C;566;53.7;56.7;-20.8;140.2;4.1;B;Levashova, N.M., Bazhenov, M.L., Meert, J.G., Kuznetsov, N.B., Golovanova, I.V., Danukalov, K.N., Fedorova, N.M.;Baltica;Zigan formation clastic rocks -C;566;B;;;566 ± 5;Clat/Clong
+B4;Zigan HTC thin beds;566;54.4;56.7;-22.8;142.1;10.7;B;Bazhenov, M.L., Levashova, N.M., Meert, J.G., Golovanova, I.V., Danukalov, K.N., Fedorova, N.M.;Baltica;Zigan HTC thin beds;566;B;;;566 ± 5;Clat/Clong
+B5;Volhyn lavas;570.5;51.23;26.04;19.8;4.4;28.3;B;Elming,S.-Å., Kravchenko,S.N., Layer,P., Rusakov,O.M., Glevasskaya,A.M., Mikhailova,N.P., Bachtadse,V.;Baltica;Volhyn lavas;570.5;B;;;;PLAT/PLONG
+B6;Basu formation (precise)*;571;53.9;56.9;-7;190.8;3.8;B;Levashova, N.V., Bazhenov, M.L., Meert, J.G., Danukalov, K.N., Golovanova, I.V., Kuznetsov, N.B., Fedorova, N.M.;Baltica;Basu formation (precise)*;571;B;;;570±2, 573±2;Clat/Clong
+B7;Basu-Kukkarauk formation -C*;571;54;57;-8.6;192.4;5.8;B;Golovanova, I.V., Danukalov, K.N., Kozlov, V.I., Puchkov, V.N., Pavlov, V.E., Gallet, Y., Levashova, N.M., Sirota, G.S., Khairullin, R.R., Bazhenov, M.L.;Baltica;Basu-Kukkarauk formation -C*;571;B;;;570±2, 573±2;Clat/Clong
+B8;Egersund dykes;616;58.8;5.9;20.8;89;7.6;A;Xue, Y., Domeier, M., Silkoset, P.,Gallo,L. C., Tonti‐Filippini, J. A. D., & Walderhaug, H. J.;Baltica;Egersund dykes;616;A;;;616±3, 616±3;PLAT/PLONG
+B9;Bakeevo formation*;640;54.94;58.16;51.5;308.8;5.9;B;Lubnina,N.V., Pisarevsky, S. A., Puchkov, V.N., Kozlov, V.I., Sergeeva, N.D.;Baltica;Bakeevo formation*;640;B;;;630-650;Clat/Clong
+B10;Kurgashlya formation*;680;53.32;57.53;59.8;334.2;5.3;B;Lubnina,N.V., Pisarevsky, S. A., Puchkov, V.N., Kozlov, V.I., Sergeeva, N.D.;Baltica;Kurgashlya formation*;680;B;;;>700 Ma (Sturtian age);Clat/Clong
+B11;Hunnedalen Dykes;848;58.900002;7;-41;222;15.6;C+;Walderhaug,H.J., Torsvik,T.H., Eide,E.A., Sundvoll,B., Bingen,B.;Baltica;Hunnedalen Dykes;848;C+;;;848 ± 27, 855 ± 59;PLAT/PLONG
+B12;MEAN Katav Formation*;850;54.5;57.5;43.7;164.6;6.9;B;"5-locality mean of two studies: Pavlov+Gallet 2010; and Golovanova+23";Baltica;MEAN Katav Formation*;850;B;;;based on carbonate Pb-Pb ages and stable isotope correlations;Clat/Clong
+B13;Southwestern Telemark lithotectonic unit;900;58.5;7.4;-46.2;209.4;12;C+;Kulakov, Slagstad, Ganerod, Torsvik;Baltica;Southwestern Telemark lithotectonic unit;900;C+;;;957 ± 6 (hrn), 910 ± 5 (hrn), 898 ± 1 (bt) , 854 ± 15 (bt);PLAT/PLONG
+B14;MEAN Rogaland igneous cx;902.5;58.5;6.1;-38.9;213.1;4.2;B;"Brown & McEnroe 2004; Walderhaug et al. 2007; Brown + McEnroe, 2015; Brown et al. 2024";Baltica;MEAN Rogaland igneous cx;902.5;B;;;931 ± 3, 916 +12/-14, 931 ± 7;PLAT/PLONG
+B15;Bratton and Algon Igneous Rocks;916;57.920399;11.7247;5;249;3.87298334621;B;Stearn,J.E.F., Piper,J.D.A.;Baltica;Bratton and Algon Igneous Rocks;916;B;;;916±11, 916±11;PLAT/PLONG
+B16;Blekinge-Dalarna dykes/ Group A;943;59.5;13.6;-2.5;239.6;5.8;A;Gong, Z., Evans, D.A.D., Elming, S.-Å., Söderlund, U., Salminen M.J., (icluden results from Elming et al 2014);Baltica;Blekinge-Dalarna dykes/ Group A;943;A;;;938 ± 4, 946 ± 1, 951 ± 5, 945.7 ± 1.2, 935 ± 3,;PLAT/PLONG
+B17;Dykes of central and southern Sweden;945;58.4;14.2;-0.9;240.7;6.7;A;Elming, S-Ã…., Pisarevsky, S.A., Layer, P., Bylund, G.;Baltica;Dykes of central and southern Sweden;945;A;;;939 ± 3, 938 ± 4, 946 ± 1, 945.7 ± 1.2, 935 ± 3;PLAT/PLONG
+B18;Blekinge-Dalarna dykes/ Group B;971;61.2;13.6;-27;230.4;14.9;C+;Gong, Z., Evans, D.A.D., Elming, S.-Å., Söderlund, U., Salminen M.J.,;Baltica;Blekinge-Dalarna dykes/ Group B;971;C+;;;971 ± 7;PLAT/PLONG
+B19;Central Telemark lithotectonic unit;1000;59.4;8.1;-17.4;229.8;6.5;C+;Kulakov, Slagstad, Ganerod, Torsvik;Baltica;Central Telemark lithotectonic unit;1000;C+;;;1023 ± 5 (hrn), 1008 ± 22 (hrn), 961 ± 13 (bt);PLAT/PLONG
+B20;Laanila-Ristijarvi Dykes;1043.5;68.699997;28.1;-2.1;212.199997;13.8;B;Mertanen,S., Pesonen,L.J., Huhma,H.;Baltica;Laanila-Ristijarvi Dykes;1043.5;B;;;1042 ± 50, 1013 ± 32;PLAT/PLONG
+B21;Bamble lithotectonic unit;1090;58.9;9.4;-6.6;218.4;6.1;C+;Kulakov, Slagstad, Ganerod, Torsvik;Baltica;Bamble lithotectonic unit;1090;C+;;;1101 ± 4 (hrn), 1041 ± 1 (bt);PLAT/PLONG
+B22;Salla Dyke (width 60-100 m);1122;66.8;28.8;70.6;111.6;8.09938269253;B;Salminen, J., Pesonen, L.J., Mertanen, S., Vuollo, J.,;Baltica;Salla Dyke (width 60-100 m);1122;B;;;1122±5;PLAT/PLONG
+B23;MEAN post-Jotnian intrusions;1258;62.56;17.41;-2.2;160.5;3.2;A;"Elming & Mattsson 2001 (+ several previous studies listed); Salminen et al. 2023";Baltica;MEAN post-Jotnian intrusions;1258;A;;;1247.4 ± 2.2;PLAT/PLONG
+B24;Bornholm Group I dykes;1326;55.2;14.7;5;166;6.6;A;Luoto, Salminen, Obst;Baltica;Bornholm Group I dykes;1326;A;;;1326±10;PLAT/PLONG
+B25;Mashak suite;1375.5;54;57;1.8;193;14.8;B;Lubnina, N.V.;Baltica;Mashak suite;1375.5;B;;;1366 ± 6, 1384 ± 3;PLAT/PLONG
+B26;Lake Ladoga basalt/ sill/ dykes;1452;61.5;31.2;15.2;177.1;5.5;A;Lubnina, N.V., Mertanen, S., SÃ¶derlund, U., Bogdanova, S., Vasilieva, T.I., Frank-Kamenetsky, D.;Baltica;Lake Ladoga basalt/ sill/ dykes;1452;A;;;1452 ± 12;PLAT/PLONG
+B27;Western Dalarna intrusions;1465;60.8;14.5;26.1;177.8;4.2;A;Gong et al.;Baltica;Western Dalarna intrusions;1465;A;;;1465±5 Ma, 1474±4 Ma, 1461.7±1.0, 1461.2±1.2, 1461.2±2.2;PLAT/PLONG
+B28;MEAN Bunkris/Glysjon/Oje;1469;61.5;13.5;28.3;179.8;13.2;B;"Checked in Kringler. LULEÅ WORKING GROUP MEAN (Mulder, 1971; Bylund 1985; Piper 1992a; Piper and Smith, 1980) (age: Söderlund et al. 2005)";Baltica;MEAN Bunkris/Glysjon/Oje;1469;B;;;1461.2 ± 1.2 Ma, 1474 ± 2;PLAT/PLONG
+B29;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1499;62;17;12.7;190.1;10.2;A;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.;Baltica;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1499;A;;;1497 ± 6, 1500 ± 19, 1505 ± 12, 1514 ± 5 (U-Pb) Andersson 1997b, Andersson et al. 2001;PLAT/PLONG
+B30;Ragunda Formation;1506;63.299999;16.1;51.599998;166.600006;7.12249956125;B;Piper,J.D.A.;Baltica;Ragunda Formation;1506;B;;;1514±5, 1505+-12, 1514±5, 1505+-12;PLAT/PLONG
+B31;Ragunda dykes + rapakivi (group 2);1510;62;17;55.6;164.2;7.8;A;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.;Baltica;Ragunda dykes + rapakivi (group 2);1510;A;;;1505 ± 12, 1514 ± 5;PLAT/PLONG
+B32;Satakunta dyke swarm -C;1578;62;21.5;29.3;188.1;6.6;A;Salminen, J., Mertanen, S., Evans, D.A.D.;Baltica;Satakunta dyke swarm -C;1578;A;;;1575.9±3, 1569±3, 1577±12;PLAT/PLONG
+B33;Åland dyke swarm;1578;60;20;24.1;192.9;3.3;A;Salminen, J.M., Klein, R., Mertanen, S., Pesonen, L.J., Fröjdö, S., Mänttäri, I., Eklund, O;Baltica;Åland dyke swarm;1578;A;;;1575.9±3, 1569±3, 1577±12;PLAT/PLONG
+B34;Hoting basic dykes;1614;64.2;16.2;21.9;146.7;13.7;B;Elming, S.Å., Moakhar, M.O., Layer, P and Donadini, F. INCLUDES data from Elming et al 2004. GFF;Baltica;Hoting basic dykes;1614;B;;;1614±24 (bt);PLAT/PLONG
+B35;Häme + E-W Satakunta;1642;61;24;26.3;209.1;10.9;A;Salminen, J., Elming, S-Å, Mertanen, S., Almqvist, B., Wang, C., Moakhar, M.,;Baltica;Häme + E-W Satakunta;1642;A;;;1642 ±2, 1647 ± 14 (Salminen et al., 2017), 1639 ± 3 (Luttinen et al. 2022);PLAT/PLONG
+B36;Häme dyke swarm;1647;61.4;25.1;23.6;209.8;14.7;B;1639 ± 3 (Luttinen et al. 2022);Baltica;Häme dyke swarm;1647;B;;;1642 ±2, 1647 ± 14,1639 ± 3;PLAT/PLONG
+B37;Turinge gabbro-diabase;1700;63;15;51.6;220.2;4.8;A;Elming, Layer, Söderlund;Baltica;Turinge gabbro-diabase;1700;A;;;1700 ± 4, , hbl: 1703 ± 6, 1687 ± 13;PLAT/PLONG
+S1;Volyn-Dniestr-Bug intrusions E;1722;50;29.6;10.7;163.2;10.2;B;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.;Sarmatia;Volyn-Dniestr-Bug intrusions E;1722;B;;;1722±12;PLAT/PLONG
+B38;MEAN Ropruchey sill;1751;61.4;35.3;39.1;217;8.6;B;Fedotova,M.A., Khramov,A.N., Pisakin,B.N., Priyatkin,A.A.;Baltica;MEAN Ropruchey sill;1751;B;;;1751±3;PLAT/PLONG
+S2;Volyn-Dniestr-Bug intrusions C+D;1755;50.6;28.6;26.5;169.1;3.9;A;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.;Sarmatia;Volyn-Dniestr-Bug intrusions C+D;1755;A;;;1770-1740;PLAT/PLONG
+B39;Shoksha Sandstones;1775;61.299999;33.799999;46.8;221.7;3.99374510954;B;Pisarevsky, S.A., Sokolov, S.J.;Baltica;Shoksha Sandstones;1775;B;;;pre-1770±12, pre-1770±12 1751±3;Clat/Clong
+B40;Småland intrusives -C;1776.5;57.1;15.7;45.7;182.7;8;B;Pisarevsky, S., Bylund, G.;Baltica;Småland intrusives -C;1776.5;B;;;1776.5, 1780 ± 3, 1776 +8/-7;PLAT/PLONG
+B41;Hoting gabbro;1786;64.2;16.2;43;233.3;10.9;A;Elming, S.Å., Moakhar, M.O., Layer, P and Donadini, F.;Baltica;Hoting gabbro;1786;A;;;1786+-10;PLAT/PLONG
+F1;Lake Ladoga/ Mean intr. & dykes/ A;1800;61.3;30;50.9;229.1;7.2;B;Mertanen, S., Eklund, O., Shebanov, A., Frank-Kamenetsky, D.;Fennoscandia;Lake Ladoga/ Mean intr. & dykes/ A;1800;B;;;1802±17, 1800±6, 1777±33;PLAT/PLONG
+F2;Notträsk gabbro;1806;65.83;21.83;43.5;216.2;6.1;C+;Elming;Fennoscandia;Notträsk gabbro;1806;C+;;;1806±6;PLAT/PLONG
+F3;Eastern Murmansk sills;1860;68.5;38.2;54.7;234.7;5.2;B;Veselovskiy et al.;Fennoscandia;Eastern Murmansk sills;1860;B;;;1860 ± 4, 1863 ± 7, 1857 ± 20, 1889 ± 57, 1865 ± 8,;PLAT/PLONG
+F4;Keuruu dykes;1869;62.3;24.7;45.7;230.9;5.5;B;Klein, R., Pesonen, L.J., Mänttäri, I., Heinonen, J.S.;Fennoscandia;Keuruu dykes;1869;B;;;1867 ± 8, 1870 ± 9;PLAT/PLONG
+F5;Svecofennian gabbro intrusions;1885;63.9;25.08;46.9;237.5;3.5;B;Luoto, T., Salminen, J., Mertanen, S., Elming, S.-Å-, Pesonen, L.J.;Fennoscandia;Svecofennian gabbro intrusions;1885;B;;;1886 ± 5, 1883 ± 8;PLAT/PLONG
+Ko1;Tsuomasvarri Gabbro-Diorite Intrusion;1931;69.900002;28.299999;40.200001;247.300003;6.01581249708;B;Mertanen,S., Pesonen,L.J.;Kola;Tsuomasvarri Gabbro-Diorite Intrusion;1931;B;;;1931±2;PLAT/PLONG
+Ka1;Onega 1975 Ma Intrusions;1976;62.1;34;44.4;101.5;6.3;A;Lubnina, N.V., Pisarevsky, S.A., Stepanova, A.V., Bogdanova, S.V., Sokolov, S.J.;Karelia;Onega 1975 Ma Intrusions;1976;A;;;1970± 3, 1976± 9;PLAT/PLONG
+S3;Volyn-Dniestr-Bug intrusions B;2000;50.9;27.4;64.4;140.4;12.7;B;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.;Sarmatia;Volyn-Dniestr-Bug intrusions B;2000;B;;;~2000;PLAT/PLONG
+Ko2;Kuetsyarvi Formation;2060;69.5;29.5;24.7;300.8;16.4042677374;B;Torsvik, T.H. and Meert, J.;Kola;Kuetsyarvi Formation;2060;B;;;2058±6, 2058±6;PLAT/PLONG
+S4;Volyn-Dniestr-Bug intrusions A-group;2061;49.6;29.8;15.7;182.9;13.7;B;Elming, S.-Ã…., Shumlyanskyy, L., Kravchenko, S., Layer, P., SÃ¶derlund, U.;Sarmatia;Volyn-Dniestr-Bug intrusions A-group;2061;B;;;2061 ± 20;PLAT/PLONG
+Ka2;Varpaisjärvi dolerites & basement;2295;63.4;27.8;-17.4;262.3;9.8;B;Mertanen, S., Hölttä, P., Pesonen, L.J., Paavola, J.,;Karelia;Varpaisjärvi dolerites & basement;2295;B;;;2295 ± 5;PLAT/PLONG
+Ka3;Taivalkoski 2.3 Ga dyke;2339;65.5;28.1;20.4;257.3;6.3;C+;Salminen, J., Halls, H.C., Mertanen, S., Pesonen, L.J., Vuollo, J., SÃ¶derlund, U.;Karelia;Taivalkoski 2.3 Ga dyke;2339;C+;;;2339 ± 18;PLAT/PLONG
+Ka4;Kivakka intrusion;2443;65;30.6;-16.6;253.7;7.6;B;Lubnina, N., Bychkov, A.V., Tarasov, N.A., Osadchii, V.O., Miklyaeva, E.P.;Karelia;Kivakka intrusion;2443;B;;;2444 ± 1, 2443 ± 5;PLAT/PLONG
+Ka5;Karelian Dykes;2446;66;30.700001;-19.9;278.700012;6.1;B;Mertanen,S., Halls,H.C., Vuollo,J.I., Pesonen,L.J., Stepanov,V.S.;Karelia;Karelian Dykes;2446;B;;;2446±5;PLAT/PLONG
+Ka6;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449;61.94;36.05;14.3;68.5;9.27954740276;B;"Sherbakova et al 2017; Mertanen, S., Vuollo, J.I., Huhma, H., Arestova N.A., Kovalenko, A.";Karelia;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449;B;;;2449 ± 1;PLAT/PLONG
+Ka7;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;2511;61.94;36.05;26.2;221.9;4.94974746831;B;"Sherbakova et al 2017; Mertanen, S., Vuollo, J.I., Huhma, H., Arestova N.A., Kovalenko, A.";Karelia;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;2511;B;;;"2505 ± 5; 2510.6±1.5, 2510.6±1.5; 2505 ± 5";PLAT/PLONG
