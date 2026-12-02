@@ -32,15 +32,15 @@ SHEET_CANDIDATES = ["Table 1", "Table1", "table 1", "Sheet1"]
 
 OUTPUT_COLUMNS = [
     "Code",
-    "Rockname",
-    "Nominal age_Ma",
-    "S_LAT",
-    "S_LONG",
-    "P_LAT",
-    "P_LONG",
+    "ROCKNAME",
+    "nominal age",
+    "SLAT",
+    "SLONG",
+    "PLAT",
+    "PLONG",
     "A95",
     "Grade",
-    "Reference",
+    "Pole Ref",
 ]
 
 KEEP_GRADES = {"A", "B", "C+"}
@@ -148,7 +148,7 @@ def find_header_row(raw: pd.DataFrame) -> int:
         row = [normalize_header(x) for x in raw.iloc[i].tolist()]
 
         has_Code = "Code" in row
-        has_rock = any(x in row for x in ["rockname", "rock name", "unit"])
+        has_rock = any(x in row for x in ["ROCKNAME", "rock name", "unit"])
         has_age = any("nominal age" in x or x == "age" or x == "age ma" for x in row)
         has_pole = any(x in row for x in ["plat", "plong", "clat", "clong"])
 
@@ -208,8 +208,8 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
     cols = list(df.columns)
 
     c_Code = pick_column(cols, ["Code", "Block", "Craton"])
-    c_unit = pick_column(cols, ["ROCKNAME", "Rock name", "Rockname"])
-    c_age = pick_column(cols, ["nominal age", "Age nominal", "Nominal age_Ma", "Age Ma", "Age"])
+    c_unit = pick_column(cols, ["ROCKNAME", "Rock name", "ROCKNAME"])
+    c_age = pick_column(cols, ["nominal age", "Age nominal", "nominal age", "Age Ma", "Age"])
 
     c_age_low = pick_column(
         cols,
@@ -227,15 +227,15 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
 
     c_slon = pick_column(
         cols,
-        ["S_LONG", "SLONG", "SLONG°E", "site lon", "site longitude"],
+        ["SLONG", "SLONG", "SLONG°E", "site lon", "site longitude"],
     )
 
     c_slat = pick_column(
         cols,
-        ["S_LAT", "SLAT", "SLAT°N", "site lat", "site latitude"],
+        ["SLAT", "SLAT", "SLAT°N", "site lat", "site latitude"],
     )
 
-    # Use corrected pole coordinates if Table 1 has them; otherwise use PLAT/PLONG.
+    # Use corrected pole coordinates if Table 1 has them; otherwise use PLAT/PLAT.
     c_plat = pick_column(
         cols,
         ["Clat", "CLAT", "Corrected lat", "Corrected latitude"],
@@ -248,11 +248,11 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
         required=False,
     )
 
-    c_plat_orig = pick_column(cols, ["PLAT", "Plat", "P_LAT", "Pole latitude"])
-    c_plon_orig = pick_column(cols, ["PLONG", "Plong", "P_LONG", "Pole longitude"])
+    c_plat_orig = pick_column(cols, ["PLAT", "Plat", "PLAT", "Pole latitude"])
+    c_plon_orig = pick_column(cols, ["PLAT", "Plong", "PLONG", "Pole longitude"])
 
     c_a95 = pick_column(cols, ["A95", "a95", "Alpha95", "alpha95"])
-    c_ref = pick_column(cols, ["Pole ref", "Reference", "References", "Authors"], required=False)
+    c_ref = pick_column(cols, ["Pole ref", "Pole Ref", "Pole Refs", "Authors"], required=False)
 
     rows: list[dict[str, str]] = []
 
@@ -308,25 +308,25 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
         rows.append(
             {
                 "Code": Code,
-                "Rockname": unit,
-                "Nominal age_Ma": fmt_number(age),
+                "ROCKNAME": unit,
+                "nominal age": fmt_number(age),
                 "age_min": fmt_number(age_min),
                 "age_max": fmt_number(age_max),
                 "Rating": rating,
-                "S_LONG": fmt_number(s_lon),
-                "S_LAT": fmt_number(s_lat),
-                "P_LONG": fmt_number(p_lon),
-                "P_LAT": fmt_number(p_lat),
+                "SLONG": fmt_number(s_lon),
+                "SLAT": fmt_number(s_lat),
+                "PLONG": fmt_number(p_lon),
+                "PLAT": fmt_number(p_lat),
                 "A95": fmt_number(a95),
                 "Grade": fmt_number(Grade),
-                "Reference": ref,
+                "Pole Ref": ref,
             }
         )
 
     out = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
 
-    out["_sort_age"] = pd.to_numeric(out["Nominal age_Ma"], errors="coerce")
-    out = out.sort_values(["_sort_age", "Code", "Rockname"])
+    out["_sort_age"] = pd.to_numeric(out["nominal age"], errors="coerce")
+    out = out.sort_values(["_sort_age", "Code", "ROCKNAME"])
     out = out.drop(columns=["_sort_age"])
 
     return out
