@@ -31,16 +31,13 @@ OUTPUT_CSV = DATA_DIR / "Baltica_poles.csv"
 SHEET_CANDIDATES = ["Table 1", "Table1", "table 1", "Sheet1"]
 
 OUTPUT_COLUMNS = [
-    "Terrane",
-    "Unit",
-    "Age_Ma",
-    "age_min",
-    "age_max",
-    "Rating",
-    "S_LONG",
+    "Code",
+    "Rockname",
+    "Nominal age_Ma",
     "S_LAT",
-    "P_LONG",
+    "S_LONG",
     "P_LAT",
+    "P_LONG",
     "A95",
     "Reference",
 ]
@@ -149,12 +146,12 @@ def find_header_row(raw: pd.DataFrame) -> int:
     for i in range(max_rows):
         row = [normalize_header(x) for x in raw.iloc[i].tolist()]
 
-        has_terrane = "terrane" in row
+        has_Code = "Code" in row
         has_rock = any(x in row for x in ["rockname", "rock name", "unit"])
         has_age = any("nominal age" in x or x == "age" or x == "age ma" for x in row)
         has_pole = any(x in row for x in ["plat", "plong", "clat", "clong"])
 
-        if has_terrane and has_rock and has_age and has_pole:
+        if has_Code and has_rock and has_age and has_pole:
             return i
 
     raise RuntimeError("Could not detect the Table 1 header row. Check the Excel file/header names.")
@@ -209,9 +206,9 @@ def read_table1() -> pd.DataFrame:
 def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
     cols = list(df.columns)
 
-    c_terrane = pick_column(cols, ["Terrane", "Block", "Craton"])
-    c_unit = pick_column(cols, ["ROCKNAME", "Rock name", "Unit"])
-    c_age = pick_column(cols, ["nominal age", "Age nominal", "Age_Ma", "Age Ma", "Age"])
+    c_Code = pick_column(cols, ["Code", "Block", "Craton"])
+    c_unit = pick_column(cols, ["ROCKNAME", "Rock name", "Rockname"])
+    c_age = pick_column(cols, ["nominal age", "Age nominal", "Nominal age_Ma", "Age Ma", "Age"])
 
     c_age_low = pick_column(
         cols,
@@ -259,7 +256,7 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
     rows: list[dict[str, str]] = []
 
     for _, r in df.iterrows():
-        terrane = clean_text(r[c_terrane])
+        Code = clean_text(r[c_Code])
         unit = clean_text(r[c_unit])
         rating = normalize_grade(r[c_grade])
 
@@ -296,7 +293,7 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
         ref = clean_text(r[c_ref]) if c_ref else ""
 
         if (
-            not terrane
+            not Code
             or not unit
             or s_lon is None
             or s_lat is None
@@ -309,9 +306,9 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
 
         rows.append(
             {
-                "Terrane": terrane,
-                "Unit": unit,
-                "Age_Ma": fmt_number(age),
+                "Code": Code,
+                "Rockname": unit,
+                "Nominal age_Ma": fmt_number(age),
                 "age_min": fmt_number(age_min),
                 "age_max": fmt_number(age_max),
                 "Rating": rating,
@@ -326,8 +323,8 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
 
     out = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
 
-    out["_sort_age"] = pd.to_numeric(out["Age_Ma"], errors="coerce")
-    out = out.sort_values(["_sort_age", "Terrane", "Unit"])
+    out["_sort_age"] = pd.to_numeric(out["Nominal age_Ma"], errors="coerce")
+    out = out.sort_values(["_sort_age", "Code", "Rockname"])
     out = out.drop(columns=["_sort_age"])
 
     return out
