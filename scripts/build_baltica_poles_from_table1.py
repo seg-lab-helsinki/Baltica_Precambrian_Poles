@@ -39,6 +39,7 @@ OUTPUT_COLUMNS = [
     "P_LAT",
     "P_LONG",
     "A95",
+    "Grade",
     "Reference",
 ]
 
@@ -317,6 +318,7 @@ def build_baltica_poles(df: pd.DataFrame) -> pd.DataFrame:
                 "P_LONG": fmt_number(p_lon),
                 "P_LAT": fmt_number(p_lat),
                 "A95": fmt_number(a95),
+                "Grade": fmt_number(Grade),
                 "Reference": ref,
             }
         )
