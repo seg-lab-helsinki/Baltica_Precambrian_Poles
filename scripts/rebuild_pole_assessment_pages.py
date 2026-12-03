@@ -15,7 +15,7 @@ MATCH = DATA / "pole_sheet_match.csv"
 
 PREFERRED_COLUMNS = [
     "site",
-    "dir_dec",
+    "dir",
     "dir_inc",
     "dir_k",
     "dir_alpha95",
