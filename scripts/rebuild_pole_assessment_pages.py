@@ -135,9 +135,24 @@ def fmt_value(v):
 def dataframe_to_html_table(df: pd.DataFrame) -> str:
     if df.empty:
         return '<p><em>No site-level rows currently available for this matched sheet.</em></p>'
+
+    display_names = {
+        "site": "Site",
+        "dir_dec": "Dec (\u00B0)",
+        "dir_inc": "Inc (\u00B0)",
+        "dir_k": "k",
+        "dir_alpha95": "\u03B195 (\u00B0)",
+        "dir_n_samples": "N",
+        "vgp_lat": "VGP lat (\u00B0)",
+        "vgp_lon": "VGP lon (\u00B0)",
+        "authors": "Reference",
+        "comment": "Comment",
+    }
+
     parts = ['<div class="table-wrap">', '<table>', '<thead><tr>']
     for c in df.columns:
-        parts.append(f"<th>{html.escape(str(c))}</th>")
+        label = display_names.get(c, str(c))
+        parts.append(f"<th>{html.escape(label)}</th>")
     parts.append('</tr></thead>')
     parts.append('<tbody>')
     for _, row in df.iterrows():
@@ -149,7 +164,6 @@ def dataframe_to_html_table(df: pd.DataFrame) -> str:
     parts.append('</table>')
     parts.append('</div>')
     return "\n".join(parts)
-
 
 def build_site_level_card(sheet_name, df):
     table = dataframe_to_html_table(df)
