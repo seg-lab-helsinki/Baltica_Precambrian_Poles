@@ -14,8 +14,8 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 INPUT_CSV = REPO / "data" / "Baltica_poles.csv"
 OUTPUT_HTML = REPO / "pages" / "pole_compilation.html"
-HEADINGS = ["Code", "Rockname", "Nominal age (Ma)", "SLAT (\u00b0)", "SLONG (\u00b0)",
-            "PLAT (\u00b0), "PLONG (\u00b0)", "A95 (\u00b0)", "Grade", "Reference"]
+HEADINGS = ["Code", "Rockname", "Nominal age (Ma)", "SLAT (\u00B0)", "SLONG (\u00B0)",
+            "PLAT (\u00B0)", "PLONG (\u00B0)", "A95 (\u00B0)", "Grade", "Reference"]
 
 # Existing, verified repository filenames for units with ambiguous legacy names.
 # Old ages embedded in filenames are NOT used as the current scientific age.
