@@ -28,8 +28,8 @@ INPUT_XLSX = REPO_ROOT / "data" / "Table1_Salminen_etal_2027.xlsx"
 OUTPUT_CSV = REPO_ROOT / "data" / "Baltica_poles.csv"
 KEEP_GRADES = {"A", "B", "C+"}
 OUTPUT_COLUMNS = [
-    "Code", "Rockname", "Nominal age_Ma", "S_LAT (°)", "S_LONG (°)",
-    "P_LAT (°)", "P_LONG (°)", "A95 (°)", "Grade", "Reference",
+    "Code", "Rockname", "Nominal age_Ma", "S_LAT", "S_LONG",
+    "P_LAT", "P_LONG", "A95", "Grade", "Reference",
     "Terrane", "Unit", "Age_Ma", "Rating", "age_min", "age_max",
     "Age_text", "Coordinate_source",
 ]
