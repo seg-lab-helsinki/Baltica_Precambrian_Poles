@@ -1,4 +1,5 @@
 from pathlib import Path
+from html.parser import HTMLParser
 import html
 import re
 import sys
@@ -12,6 +13,127 @@ ASSESS = REPO / "pole_assessments"
 
 WORKBOOK = DATA / "site_level_data_site_comments_added.xlsx"
 MATCH = DATA / "pole_sheet_match.csv"
+
+# Display switches only: no source data or assessment content is deleted.
+# Change either setting to True and rebuild to show that section again.
+SHOW_SITE_LEVEL_LINK_STATUS = False
+SHOW_SCIENTIFIC_ASSESSMENT_SCAFFOLD = False
+
+OPTIONAL_SECTION_HEADINGS = {
+    "site-level link status": "link-status",
+    "scientific assessment scaffold": "assessment-scaffold",
+}
+OPTIONAL_SECTION_ATTRIBUTE = "data-baltica-optional-section"
+OPTIONAL_STYLE_ID = "baltica-optional-section-visibility"
+
+
+class OptionalSectionFinder(HTMLParser):
+    """Locate the two cards without rewriting their contents or guessing IDs."""
+
+    VOID_TAGS = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.line_offsets = [0]
+        for line in source.splitlines(keepends=True):
+            self.line_offsets.append(self.line_offsets[-1] + len(line))
+        self.stack = []
+        self.heading = None
+        self.targets = {}
+        self.protected_containers = set()
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        line, column = self.getpos()
+        entry = {
+            "tag": tag,
+            "attrs": attributes,
+            "start": self.line_offsets[line - 1] + column,
+            "raw": self.get_starttag_text(),
+            "card": tag in {"section", "article"} or "card" in attributes.get("class", "").split(),
+        }
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            parent = next((item for item in reversed(self.stack) if item["card"]), None)
+            self.heading = {"tag": tag, "parent": parent, "text": []}
+        if tag not in self.VOID_TAGS:
+            self.stack.append(entry)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID_TAGS:
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self.heading is not None:
+            self.heading["text"].append(data)
+
+    def handle_endtag(self, tag):
+        if self.heading is not None and tag == self.heading["tag"]:
+            title = " ".join("".join(self.heading["text"]).split()).casefold()
+            key = OPTIONAL_SECTION_HEADINGS.get(title)
+            parent = self.heading["parent"]
+            if parent is not None and title in {
+                "site-level data", "site-level direction scatter",
+                "site-level vgps and mean pole", "paleosecular variation",
+            }:
+                self.protected_containers.add(parent["start"])
+            if key and parent is not None:
+                previous = parent["attrs"].get(OPTIONAL_SECTION_ATTRIBUTE)
+                if previous is not None and previous != key:
+                    raise ValueError("Two optional sections share a container; refusing to hide unrelated content.")
+                if parent["start"] in self.targets and self.targets[parent["start"]][1] != key:
+                    raise ValueError("Optional sections need separate containers.")
+                self.targets[parent["start"]] = (parent, key)
+            self.heading = None
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index]["tag"] == tag:
+                del self.stack[index:]
+                break
+
+
+def apply_optional_section_visibility(page_text):
+    """Hide/show only the two named cards; retain every byte of their content.
+
+    Existing assessment HTML contains these cards; this script does not create
+    them. Mark their actual containers, then apply one reversible CSS rule per
+    switch. The real site table, figures, navigation and workbook are unchanged.
+    """
+    finder = OptionalSectionFinder(page_text)
+    finder.feed(page_text)
+    finder.close()
+    if finder.protected_containers.intersection(finder.targets):
+        raise ValueError("An optional card shares a container with site data/figures; refusing to hide them.")
+    for start, (entry, key) in sorted(finder.targets.items(), reverse=True):
+        if OPTIONAL_SECTION_ATTRIBUTE not in entry["attrs"]:
+            raw = entry["raw"]
+            replacement = raw[:-1] + f' {OPTIONAL_SECTION_ATTRIBUTE}="{key}">'
+            page_text = page_text[:start] + replacement + page_text[start + len(raw):]
+
+    style_pattern = re.compile(
+        rf'<style\b[^>]*\bid=["\']{re.escape(OPTIONAL_STYLE_ID)}["\'][^>]*>.*?</style>',
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if not finder.targets and not style_pattern.search(page_text):
+        return page_text
+    rules = []
+    for key, show in (
+        ("link-status", SHOW_SITE_LEVEL_LINK_STATUS),
+        ("assessment-scaffold", SHOW_SCIENTIFIC_ASSESSMENT_SCAFFOLD),
+    ):
+        if not show:
+            rules.append(f'[{OPTIONAL_SECTION_ATTRIBUTE}="{key}"] {{ display: none !important; }}')
+    style = f'<style id="{OPTIONAL_STYLE_ID}">\n' + "\n".join(rules) + "\n</style>"
+    if style_pattern.search(page_text):
+        return style_pattern.sub(lambda match: style, page_text, count=1)
+    closing_head = re.search(r'</head\s*>', page_text, flags=re.IGNORECASE)
+    if closing_head:
+        index = closing_head.start()
+        return page_text[:index] + style + "\n" + page_text[index:]
+    # Support legacy fragments as well as complete HTML documents.
+    return style + "\n" + page_text
 
 PREFERRED_COLUMNS = [
     "site",
@@ -349,7 +471,18 @@ def main():
         else:
             print(f"No change: {page.name}")
 
+    # Apply visibility to ALL existing pages, including unmatched/empty sheets.
+    # Nothing inside the optional cards is removed, even on repeated rebuilds.
+    visibility_updates = 0
+    for page in html_files:
+        old = page.read_text(encoding="utf-8", errors="ignore")
+        new = apply_optional_section_visibility(old)
+        if new != old:
+            page.write_text(new, encoding="utf-8")
+            visibility_updates += 1
     print(f"Done. Updated {updated} pages; skipped {skipped} rows.")
+    print(f"Optional-section visibility updated on {visibility_updates} pages.")
+    print(f"Show link status: {SHOW_SITE_LEVEL_LINK_STATUS}; show assessment scaffold: {SHOW_SCIENTIFIC_ASSESSMENT_SCAFFOLD}.")
 
 
 if __name__ == "__main__":
