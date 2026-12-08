@@ -1,6 +1,20 @@
+#!/usr/bin/env python3
+"""Build the interactive sampling map on maps/Webpage_Map.svg (no tile API).
+
+The SVG's existing geographic grid is calibrated to Leaflet's EPSG:3857.
+Only its viewport is cropped; the supplied geological vectors are not redrawn.
+Its geological legend is displayed separately, below the interactive map.
+Run from the repository with: python scripts/build_interactive_pole_map.py
+Requires the same pandas, folium and branca dependencies as the original.
+"""
+
 from pathlib import Path
+import base64
+import copy
 import html
+import math
 import re
+import xml.etree.ElementTree as ET
 
 import pandas as pd
 import folium
@@ -11,6 +25,121 @@ from branca.element import MacroElement, Template
 REPO = Path(__file__).resolve().parents[1]
 INPUT_CSV = REPO / "data" / "Baltica_poles.csv"
 OUTPUT_HTML = REPO / "pages" / "interactive_pole_map.html"
+GEOLOGICAL_SVG = REPO / "maps" / "Webpage_Map.svg"
+
+
+def _numbers(text):
+    return [float(v) for v in re.findall(r"[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?", text)]
+
+
+def _axis_transform(element):
+    """The supplied SVG uses axis-aligned affine matrices for its grid."""
+    transform = element.get("transform", "")
+    if not transform:
+        return (1.0, 1.0, 0.0, 0.0)
+    values = _numbers(transform)
+    if not transform.startswith("matrix(") or len(values) != 6:
+        raise ValueError("Unsupported SVG grid transform; recalibration is required.")
+    a, b, c, d, tx, ty = values
+    if abs(b) > 1e-10 or abs(c) > 1e-10 or a <= 0 or d <= 0:
+        raise ValueError("SVG grid has rotation/skew; recalibration is required.")
+    return a, d, tx, ty
+
+
+def _line_fit(xs, ys):
+    xm = sum(xs) / len(xs)
+    ym = sum(ys) / len(ys)
+    slope = sum((x - xm) * (y - ym) for x, y in zip(xs, ys)) / sum((x - xm)**2 for x in xs)
+    offset = ym - slope * xm
+    error = max(abs(y - (offset + slope * x)) for x, y in zip(xs, ys))
+    return slope, offset, error
+
+
+def _mercator_y(latitude):
+    return math.log(math.tan(math.pi / 4 + math.radians(latitude) / 2))
+
+
+def _svg_uri(root, viewport):
+    root.set("viewBox", " ".join(str(v) for v in viewport))
+    root.set("width", str(viewport[2]))
+    root.set("height", str(viewport[3]))
+    root.set("preserveAspectRatio", "none")
+    root.set("style", "background:white")
+    # Explicit background also works in SVG renderers that ignore root CSS.
+    background = ET.Element("{http://www.w3.org/2000/svg}rect", {
+        "x": str(viewport[0]), "y": str(viewport[1]),
+        "width": str(viewport[2]), "height": str(viewport[3]), "fill": "white",
+    })
+    root.insert(0, background)
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
+    return "data:image/svg+xml;base64," + base64.b64encode(ET.tostring(root, encoding="utf-8")).decode("ascii")
+
+
+def geological_background(path):
+    """Calibrate this particular supplied artwork from 10-degree graticules.
+
+    Grid IDs/latitude labels and the legend crop refer to Webpage_Map.svg.
+    Fail visibly if a different layout is supplied: never silently misplace data.
+    Bounds include the map's label margins, but NOT the geological legend.
+    Returns (image data URI, geographic bounds, legend data URI).
+    """
+    if not path.is_file():
+        raise FileNotFoundError(f"Upload the geological map to {path}")
+    root = ET.parse(path).getroot()
+    elements = {e.get("id"): e for e in root.iter() if e.get("id")}
+    required = ["Map 1: Grids", "g606", "Legend"] + [f"path{i}" for i in range(586, 606, 2)]
+    missing = [key for key in required if key not in elements]
+    if missing:
+        raise ValueError(f"Different SVG layout ({missing}); please recalibrate the map.")
+    viewport = _numbers(root.get("viewBox", ""))
+    if len(viewport) != 4 or any(abs(a-b) > 0.02 for a, b in zip(viewport, [0, 0, 2671.321, 2991.8636])):
+        raise ValueError("SVG layout/size changed; please recalibrate the map.")
+    # Refuse active SVG content or linked images; the supplied map is standalone.
+    for element in root.iter():
+        if element.tag.split("}")[-1] in {"script", "foreignObject", "image"}:
+            raise ValueError("Use the original standalone vector geological SVG.")
+        if any(key.lower().split("}")[-1].startswith("on") for key in element.attrib):
+            raise ValueError("Unexpected active SVG content.")
+    outer_x, outer_y, outer_tx, outer_ty = _axis_transform(elements["Map 1: Grids"])
+    inner_x, inner_y, inner_tx, inner_ty = _axis_transform(elements["g606"])
+
+    def canvas_xy(element):
+        x, y = _numbers(element.get("d", ""))[:2]
+        return (outer_x * (inner_x * x + inner_tx) + outer_tx,
+                outer_y * (inner_y * y + inner_ty) + outer_ty)
+
+    longitudes = list(range(0, 61, 10))
+    canvas_x = [canvas_xy(elements[f"path{i}"])[0] for i in range(592, 606, 2)]
+    latitudes = [70, 60, 50]
+    canvas_y = [canvas_xy(elements[f"path{i}"])[1] for i in (586, 588, 590)]
+    sx, tx, ex = _line_fit(longitudes, canvas_x)
+    sy, ty, ey = _line_fit([_mercator_y(lat) for lat in latitudes], canvas_y)
+    if ex > 0.05 or ey > 0.05 or sx <= 0 or sy >= 0:
+        raise ValueError("SVG grid no longer matches Mercator; cannot align markers safely.")
+    # A true Mercator image must also have equal horizontal/vertical scale.
+    if abs(abs(sy) / (sx * 180 / math.pi) - 1) > 0.0001:
+        raise ValueError("SVG grid scale changed; cannot align markers safely.")
+    print(f"Geological SVG calibration residual: {max(ex, ey):.4f} SVG units.")
+    # Map frame ends at about y=2428; labels end before y=2540.
+    # The supplied legend starts below this, and is not georeferenced.
+    _, _, width, height = viewport
+    map_height = 2540.0
+    west = (0 - tx) / sx
+    east = (width - tx) / sx
+    north = math.degrees(2 * math.atan(math.exp((0 - ty) / sy)) - math.pi / 2)
+    south = math.degrees(2 * math.atan(math.exp((map_height - ty) / sy)) - math.pi / 2)
+    bounds = [[south, west], [north, east]]
+
+    map_root = copy.deepcopy(root)
+    for child in list(map_root):
+        if child.get("id") == "Legend":
+            map_root.remove(child)
+    legend_root = copy.deepcopy(root)
+    for child in list(legend_root):
+        if child.tag.split("}")[-1] != "defs" and child.get("id") != "Legend":
+            legend_root.remove(child)
+    return (_svg_uri(map_root, [0, 0, width, map_height]), bounds,
+            _svg_uri(legend_root, [0, map_height, width, height - map_height]))
 
 
 class MapLegend(MacroElement):
@@ -96,12 +225,12 @@ def read_csv_flexible(path):
                     sep=sep,
                     engine="python",
                     encoding=enc,
-                    on_bad_lines="skip",
+                    dtype=str,
                 )
                 if len(df.columns) >= 4:
                     print(f"Read {path} using encoding={enc}, separator={repr(sep)}")
                     return df
-            except Exception:
+            except (UnicodeDecodeError, pd.errors.ParserError):
                 pass
 
     raise ValueError(f"Could not read CSV file correctly: {path}")
@@ -250,6 +379,7 @@ def main():
     c_a95 = pick_col(df, ["A95", "a95", "alpha95"])
     c_ref = pick_col(df, ["Reference", "reference", "Authors", "authors"])
     c_pid = pick_col(df, ["pole_id", "id"])
+    c_code = pick_col(df, ["Code"])
 
     for c in [c_age, c_slat, c_slon, c_plat, c_plon, c_a95]:
         if c:
@@ -260,18 +390,42 @@ def main():
     if df.empty:
         raise ValueError("No valid site coordinates found in Baltica_poles.csv")
 
+    valid = df[c_slat].between(-85, 85) & df[c_slon].between(-180, 360)
+    if not valid.all():
+        raise ValueError("Invalid sampling coordinates. Check S_LAT and S_LONG in the source data.")
+    map_image, map_bounds, geological_legend = geological_background(GEOLOGICAL_SVG)
+
     m = folium.Map(
         location=[df[c_slat].median(), df[c_slon].median()],
         zoom_start=4,
-        tiles="CartoDB positron",
+        tiles=None,
+        min_zoom=2,
+        max_zoom=10,
+        zoom_snap=0.1,
+        zoom_delta=0.5,
         control_scale=True,
         prefer_canvas=True,
     )
+
+    folium.raster_layers.ImageOverlay(
+        image=map_image,
+        bounds=map_bounds,
+        name="Geological map",
+        overlay=False,
+        control=True,
+        opacity=1.0,
+        interactive=False,
+        pixelated=False,
+        zindex=1,
+        alt="Geological map of Baltica and its cratonic components",
+    ).add_to(m)
 
     cmap = None
     if df[c_age].notna().any():
         cmap = linear.viridis.scale(float(df[c_age].min()), float(df[c_age].max()))
         cmap.caption = "Nominal age (Ma)"
+        cmap.width = 350
+        cmap.max_labels = 5
         cmap.add_to(m)
 
     layer = folium.FeatureGroup(name="Paleomagnetic poles", show=True)
@@ -301,6 +455,7 @@ def main():
         popup = f"""
         <div style="font-size:13px;line-height:1.35;min-width:260px;">
           <h4 style="margin:0 0 6px 0;">{safe(unit)}</h4>
+          {f'<b>Code:</b> {safe(row[c_code])}<br>' if c_code else ''}
           <b>Age:</b> {num(row[c_age], 0)} Ma<br>
           <b>Grade:</b> {safe(row[c_grade])}<br>
           <b>Sampling locality:</b> {num(row[c_slat], 3)}°N, {num(row[c_slon], 3)}°E<br>
@@ -324,8 +479,17 @@ def main():
         ).add_to(layer)
 
     layer.add_to(m)
-    m.get_root().add_child(MapLegend())
+    MapLegend().add_to(m)
     folium.LayerControl(collapsed=False).add_to(m)
+    # Show the whole map (not just the cluster of sampling points) on opening.
+    # Include any future sites outside the fixed geological-map coverage.
+    visible_bounds = [
+        [min(map_bounds[0][0], float(df[c_slat].min())),
+         min(map_bounds[0][1], float(df[c_slon].min()))],
+        [max(map_bounds[1][0], float(df[c_slat].max())),
+         max(map_bounds[1][1], float(df[c_slon].max()))],
+    ]
+    m.fit_bounds(visible_bounds, padding=(20, 20))
 
     m.get_root().html.add_child(
         folium.Element(
@@ -333,19 +497,30 @@ def main():
     <style>
     .folium-map {
         width: 100% !important;
-        height: 720px !important;
-        min-height: 720px !important;
+        height: 100% !important;
     }
     .leaflet-container {
         width: 100% !important;
-        height: 720px !important;
+        height: 100% !important;
+        background: white;
+    }
+    .leaflet-control-layers {
+        margin-top: 70px !important;
+    }
+    .map-legend {
+        pointer-events: auto;
+    }
+    @media (max-width: 600px) {
+        .map-legend { display: none; }
+        .legend { max-width: 92vw; }
     }
     </style>
     """
         )
     )
 
-    map_html = m.get_root().render()
+    # Keep Folium's complete HTML document inside an iframe, not nested in <main>.
+    map_html = html.escape(m.get_root().render(), quote=True)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -362,7 +537,7 @@ def main():
     }}
     .layout {{
       display:grid;
-      grid-template-columns:290px 1fr;
+      grid-template-columns:290px minmax(0,1fr);
       min-height:100vh;
     }}
     nav {{
@@ -402,6 +577,7 @@ def main():
       background:#dce9ff;
     }}
     main {{
+      min-width:0;
       padding:48px 56px 70px;
       max-width:1250px;
     }}
@@ -422,6 +598,17 @@ def main():
       line-height:1.65;
       max-width:1000px;
       margin-bottom:24px;
+    }}
+    .map-frame {{ width:100%; height:820px; border:0; display:block; }}
+    .geological-legend {{ display:block; width:100%; height:auto; max-width:950px; margin:18px auto 0; }}
+    .key {{ font-size:14px; color:#40516c; line-height:1.6; }}
+    @media (max-width:850px) {{
+      .layout {{ display:block; }}
+      nav {{ position:relative; height:auto; border-right:0; border-bottom:1px solid #d8e0ee; }}
+      main {{ padding:28px 18px; }}
+      .card {{ padding:12px; }}
+      h2 {{ font-size:32px; }}
+      .map-frame {{ height:700px; }}
     }}
   </style>
 </head>
@@ -446,9 +633,14 @@ def main():
       indicates nominal age, and marker shape indicates reliability grade:
       diamond = A-grade, square = B-grade, circle = C+-grade. Click a marker
       to view pole information and links to available pole-assessment pages.
+      The geological background is supplied by the Baltica project; it does not
+      use an external map-tile service.
     </p>
     <section class="card">
-      {map_html}
+      <iframe class="map-frame" title="Interactive geological map and sampling localities" srcdoc="{map_html}"></iframe>
+      <p class="key">Sampling markers: diamond = A-grade; square = B-grade; circle = C+-grade. Colour = nominal age.</p>
+      <img class="geological-legend" src="{geological_legend}" alt="Geological legend from the supplied Baltica map">
+      <p class="key"><a href="../maps/Webpage_Map.svg" target="_blank" rel="noopener">Open original geological map</a></p>
     </section>
   </main>
 </div>
@@ -459,6 +651,7 @@ def main():
     OUTPUT_HTML.write_text(page, encoding="utf-8")
 
     print(f"Wrote {OUTPUT_HTML}")
+    print(f"Displayed {len(df)} sampling localities over {GEOLOGICAL_SVG.name}.")
 
 
 if __name__ == "__main__":

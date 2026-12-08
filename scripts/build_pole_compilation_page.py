@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 INPUT_CSV = REPO / "data" / "Baltica_poles.csv"
 OUTPUT_HTML = REPO / "pages" / "pole_compilation.html"
 HEADINGS = [
-    "Code", "Rockname", "Nominal age (Ma)", "Age ± error (Ma)",
+    "Code", "Rockname", "Nominal age (Ma)", "Age (Ma)",
     "SLAT (°)", "SLONG (°)", "PLAT (°)", "PLONG (°)",
     "A95 (°)", "Grade", "Reference",
 ]
