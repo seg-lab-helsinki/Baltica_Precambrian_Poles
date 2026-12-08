@@ -10,6 +10,8 @@ The unnamed, polarity-inverted columns are NOT used without approval.
 Missing numerical age bounds remain blank, not zero-width uncertainties.
 Rockname, Nominal age_Ma and Grade are retained as requested. Unit, Age_Ma
 and Rating contain the same values for compatibility with existing scripts.
+Age (Ma) and Age_text preserve the source age descriptions. Age_error_Ma
+contains only numeric half-widths where they can be identified unambiguously.
 """
 
 from __future__ import annotations
@@ -28,7 +30,7 @@ INPUT_XLSX = REPO_ROOT / "data" / "Table1_Salminen_etal_2027.xlsx"
 OUTPUT_CSV = REPO_ROOT / "data" / "Baltica_poles.csv"
 KEEP_GRADES = {"A", "B", "C+"}
 OUTPUT_COLUMNS = [
-    "Code", "Rockname", "Age (Ma)", "Nominal age_Ma", "S_LAT", "S_LONG",
+    "Code", "Rockname", "Age (Ma)", "Nominal age_Ma", "Age_error_Ma", "S_LAT", "S_LONG",
     "P_LAT", "P_LONG", "A95", "Grade", "Reference",
     "Terrane", "Unit", "Age_Ma", "Rating", "age_min", "age_max",
     "Age_text", "Coordinate_source",
@@ -66,6 +68,47 @@ def clean_number(value):
 
 def fmt_number(number):
     return "" if number is None else format(number, ".12g")
+
+
+def age_description_and_error(nominal, description, error_value=None):
+    """Preserve full age text; never pick an uncertainty from a list of dates.
+
+    Some workbooks label the full age-description column Age_error_Ma.
+    Numeric values in that named column are half-widths. A single explicit
+    age ± error can also supply a half-width if its age matches the nominal
+    age. Ranges, limits, asymmetric errors and multiple dates remain text.
+    """
+    text = clean_text(description)
+    raw_error = clean_text(error_value)
+    number_pattern = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+    if raw_error:
+        candidate = raw_error.replace(",", ".").replace("−", "-")
+        try:
+            numeric_error = float(candidate)
+        except ValueError:
+            pass
+        else:
+            if not math.isfinite(numeric_error) or numeric_error < 0:
+                raise ValueError("numeric Age_error_Ma must be finite and nonnegative")
+            # If the shared source column contains only an error, make a
+            # complete display description rather than displaying 14 alone.
+            if not text or text == raw_error:
+                text = f"{fmt_number(nominal)} ± {fmt_number(numeric_error)}"
+            return text, numeric_error
+
+    candidate = text or raw_error
+    match = re.fullmatch(
+        rf"\s*({number_pattern})\s*(?:±|\+\s*/?\s*-)\s*({number_pattern})\s*(?:Ma)?\s*",
+        candidate,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        reported_age, half_width = float(match[1]), float(match[2])
+        if not math.isfinite(half_width) or half_width < 0:
+            raise ValueError("age uncertainty must be finite and nonnegative")
+        if math.isclose(reported_age, nominal, rel_tol=0, abs_tol=1e-8):
+            return candidate, half_width
+    return candidate, None
 
 
 def pick_column(columns, candidates, required=True):
@@ -123,7 +166,8 @@ def build_baltica_poles(frame):
     terrane = pick_column(columns, ["Terrane", "Block", "Craton"], required=False)
     unit = pick_column(columns, ["ROCKNAME", "Rock name", "Unit"])
     age = pick_column(columns, ["nominal age", "Age nominal", "Age_Ma", "Age Ma", "Age"])
-    age_text = pick_column(columns, ["Age (Ma)", "Age text"], required=False)
+    age_text = pick_column(columns, ["Age (Ma)", "Age text", "Age_error_Ma"], required=False)
+    age_error = pick_column(columns, ["Age_error_Ma"], required=False)
     age_low = pick_column(columns, ["lomagage", "lowmagage", "age_min", "Age low"], required=False)
     age_high = pick_column(columns, ["himagage", "highmagage", "age_max", "Age high"], required=False)
     grade = pick_column(columns, ["Grade", "Rating"])
@@ -184,12 +228,18 @@ def build_baltica_poles(frame):
             ref = clean_text(row[reference])
             if not ref:
                 raise ValueError("missing pole reference")
+            age_description, age_half_width = age_description_and_error(
+                nominal,
+                row[age_text] if age_text else "",
+                row[age_error] if age_error else None,
+            )
             rows.append({
                 "Code": pole_code, "Terrane": section, "Unit": rock,
                 "Age_Ma": fmt_number(nominal), "age_min": fmt_number(low), "age_max": fmt_number(high),
+                "Age (Ma)": age_description, "Age_error_Ma": fmt_number(age_half_width),
                 "Rating": raw_grade, "S_LONG": fmt_number(slon), "S_LAT": fmt_number(slat),
                 "P_LONG": fmt_number(plon % 360), "P_LAT": fmt_number(plat), "A95": fmt_number(uncertainty),
-                "Reference": ref, "Age_text": clean_text(row[age_text]) if age_text else "",
+                "Reference": ref, "Age_text": age_description,
                 "Coordinate_source": coordinate_source,
             })
         except ValueError as exc:
