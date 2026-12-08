@@ -25,7 +25,11 @@ body{background:#f6f7fb;}
 .nav-note{font-size:13px;color:#64748b;margin:18px 12px 0;line-height:1.35;}
 @media(max-width:960px){.site-shell{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}.assessment-list{max-height:220px}.page-hero{padding-top:28px}}
 
-</style></head>
+</style><style id="baltica-optional-section-visibility">
+[data-baltica-optional-section="link-status"] { display: none !important; }
+[data-baltica-optional-section="assessment-scaffold"] { display: none !important; }
+</style>
+</head>
 <body><div class="site-shell"><aside class="sidebar">
   <a class="logo" href="../index.html">BALTICA<br>PRECAMBRIAN POLES<span class="small-logo">Working database prototype</span></a>
   <nav class="nav">
@@ -114,14 +118,14 @@ body{background:#f6f7fb;}
 <div class="info"><div class="label">Reference</div><div class="value">Kulakov et al. (2022)</div></div>
 <div class="info"><div class="label">Pole ID</div><div class="value">bamble_lithotectonic_unit_1090</div></div>
 </div></section>
-<section class="card"><h2>Site-level link status</h2><div class="note-box ok"><b>Match status:</b> exact. Matched sheet: <b>Bamble lithotectonic unit</b>.</div><div class="grid">
+<section class="card" data-baltica-optional-section="link-status"><h2>Site-level link status</h2><div class="note-box ok"><b>Match status:</b> exact. Matched sheet: <b>Bamble lithotectonic unit</b>.</div><div class="grid">
 <div class="info"><div class="label">Matched Excel sheet</div><div class="value">Bamble lithotectonic unit</div></div>
 <div class="info"><div class="label">Usable site rows</div><div class="value">38</div></div>
 <div class="info"><div class="label">Match status</div><div class="value"><span class="status status-exact">exact</span></div></div>
 <div class="info"><div class="label">Note</div><div class="value"></div></div>
 </div></section>
 
-<section class="card"><h2>Scientific assessment scaffold</h2>
+<section class="card" data-baltica-optional-section="assessment-scaffold"><h2>Scientific assessment scaffold</h2>
 <div class="note-box"><b>Living assessment page:</b> these sections follow the Laurentia-style structure requested for Baltica. They are placeholders for now and can be filled gradually while the site-level data continue to be updated.</div>
 <div class="grid">
 <div class="info"><div class="label">1. Geological context</div><div class="value small">Not yet entered. Add summary of rock unit, regional setting, stratigraphy/intrusion context, and sampling context.</div></div>
@@ -629,6 +633,13 @@ body{background:#f6f7fb;}
     </figcaption>
   </figure>
 </section>
+
+
+
+
+
+
+
 
 
 
