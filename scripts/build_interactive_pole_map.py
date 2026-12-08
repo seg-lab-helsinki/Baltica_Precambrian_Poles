@@ -403,7 +403,10 @@ def main():
         max_zoom=10,
         zoom_snap=0.1,
         zoom_delta=0.5,
-        control_scale=True,
+        # The supplied SVG already contains its own printed scale.
+        control_scale=False,
+        # Hide the on-map Leaflet label/flag; leave the library itself intact.
+        attribution_control=False,
         prefer_canvas=True,
     )
 
@@ -638,7 +641,6 @@ def main():
     </p>
     <section class="card">
       <iframe class="map-frame" title="Interactive geological map and sampling localities" srcdoc="{map_html}"></iframe>
-      <p class="key">Sampling markers: diamond = A-grade; square = B-grade; circle = C+-grade. Colour = nominal age.</p>
       <img class="geological-legend" src="{geological_legend}" alt="Geological legend from the supplied Baltica map">
       <p class="key"><a href="../maps/Webpage_Map.svg" target="_blank" rel="noopener">Open original geological map</a></p>
     </section>
