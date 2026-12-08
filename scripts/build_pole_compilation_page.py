@@ -131,6 +131,33 @@ def build_page(frame, pole_dir=None):
         frame[column] = pd.to_numeric(frame[column], errors="raise")
         if frame[column].isna().any():
             raise ValueError(f"Missing values in {column}.")
+    # CSV values must be uncertainty half-widths: 14 means ±14 Ma.
+    error_column = "Age_error_Ma"
+    if error_column not in frame.columns:
+        raise ValueError(
+            f"CSV missing {error_column!r}. "
+            "Add this column with age uncertainties in Ma; "
+            "leave individual cells blank where unknown."
+        )
+
+    frame[error_column] = (
+        frame[error_column]
+        .astype("string")
+        .str.strip()
+        .replace("", pd.NA)
+    )
+    frame[error_column] = pd.to_numeric(
+        frame[error_column], errors="raise"
+    )
+
+    known_errors = frame[error_column].dropna()
+    if (
+        known_errors.lt(0).any()
+        or known_errors.isin([float("inf"), float("-inf")]).any()
+    ):
+        raise ValueError("Age_error_Ma must contain finite, nonnegative values.")
+
+    
     frame = frame.sort_values(["Age_Ma", "Terrane", "Code"], kind="stable")
     rows = []
     links = 0
