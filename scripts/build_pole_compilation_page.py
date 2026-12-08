@@ -14,9 +14,10 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[1]
 INPUT_CSV = REPO / "data" / "Baltica_poles.csv"
 OUTPUT_HTML = REPO / "pages" / "pole_compilation.html"
-HEADINGS = ["Code", "Rockname", "Nominal age (Ma)", "Age (Ma)", "SLAT (\u00B0)", "SLONG (\u00B0)",
-            "PLAT (\u00B0)", "PLONG (\u00B0)", "A95 (\u00B0)", "Grade", "Reference"]
-
+HEADINGS = [
+    "Code", "Rockname", "Nominal age (Ma)", "Age ± error (Ma)",
+    "SLAT (°)", "SLONG (°)", "PLAT (°)", "PLONG (°)",
+    "A95 (°)", "Grade", "Reference",]
 # Existing, verified repository filenames for units with ambiguous legacy names.
 # Old ages embedded in filenames are NOT used as the current scientific age.
 # The expected unit prefix guards against reusing a code for a different unit.
@@ -46,7 +47,23 @@ def fmt_num(value, decimals=None):
         return format(number, ".12g")
     return f"{number:.{decimals}f}".rstrip("0").rstrip(".")
 
+def fmt_num(value, decimals=None):
+    if pd.isna(value):
+        return ""
+    number = float(value)
+    if decimals is None:
+        return format(number, ".12g")
+    return f"{number:.{decimals}f}".rstrip("0").rstrip(".")
 
+
+def fmt_age_with_error(age, error):
+    age_text = fmt_num(age)
+    if pd.isna(error):
+        return age_text
+    return f"{age_text} ± {fmt_num(error)}"
+
+
+def read_csv_flexible(path):
 def read_csv_flexible(path):
     for encoding in ("utf-8-sig", "cp1252", "latin1"):
         for separator in (";", ",", "\t"):
