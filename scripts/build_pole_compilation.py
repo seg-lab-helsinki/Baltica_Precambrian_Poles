@@ -269,6 +269,7 @@ def build_page(frame, pole_dir=None):
     <a href="paleolatitude.html">Baltica paleolatitude through time</a>
     <a href="revisions_and_additions.html">Revisions and additions</a>
     <a href="../pole_assessments/">Pole Assessments</a>
+    <a href="references.html">References</a>
     <a href="resources.html">Resources</a>
   </nav>
   <main>
