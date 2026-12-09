@@ -1,60 +1,60 @@
 ﻿Code;Rockname;Age (Ma);Nominal age_Ma;Age_error_Ma;S_LAT;S_LONG;P_LAT;P_LONG;A95;Grade;Reference;Terrane;Unit;Age_Ma;Rating;age_min;age_max;Age_text;Coordinate_source
 B1;MEAN Vendian sediments*;555.5±0.3, 552.9±5.6, 555.3±4.2, 560.5±4.9;555.5;;65.5;40;41.9;299.7;9.9;A;Popov et al. (2002), Popov et al. (2005), Llanos et al. (2005), Fedorova et al. (2014);Baltica;MEAN Vendian sediments*;555.5;A;;;555.5±0.3, 552.9±5.6, 555.3±4.2, 560.5±4.9;Clat/Clong
-B2;Chernokamenskay group sediments -C*;557 ± 13;557;13;58.5;58.4;19.7;308.1;6;B;Fedorova et al. (2014);Baltica;Chernokamenskay group sediments -C*;557;B;;;557 ± 13;Clat/Clong
-B3;Zigan formation clastic rocks -C;566 ± 5;566;5;53.7;56.7;-20.8;140.2;4.1;B;Levashova et al. (2013) age: Ryazantsev et al. (2022);Baltica;Zigan formation clastic rocks -C;566;B;;;566 ± 5;Clat/Clong
-B4;Zigan HTC thin beds;566 ± 5;566;5;54.4;56.7;-22.8;142.1;10.7;B;Bazhenov et al. (2016) age: Ryazantsev et al. (2022);Baltica;Zigan HTC thin beds;566;B;;;566 ± 5;Clat/Clong
+B2;Chernokamenskay group sediments -C*;557±13;557;13;58.5;58.4;19.7;308.1;6;B;Fedorova et al. (2014);Baltica;Chernokamenskay group sediments -C*;557;B;;;557±13;Clat/Clong
+B3;Zigan formation clastic rocks -C;566±5;566;5;53.7;56.7;-20.8;140.2;4.1;B;Levashova et al. (2013) age: Ryazantsev et al. (2022);Baltica;Zigan formation clastic rocks -C;566;B;;;566±5;Clat/Clong
+B4;Zigan HTC thin beds;566±5;566;5;54.4;56.7;-22.8;142.1;10.7;B;Bazhenov et al. (2016) age: Ryazantsev et al. (2022);Baltica;Zigan HTC thin beds;566;B;;;566±5;Clat/Clong
 B5;Volhyn lavas;;570.5;;51.23;26.04;19.8;4.4;28.3;B;Elming et al. (2007);Baltica;Volhyn lavas;570.5;B;;;;PLAT/PLONG
 B6;Basu formation (precise)*;570±2, 573±2;571;;53.9;56.9;-7;190.8;3.8;B;Levashova et al. (2015) age: Razumovskii et al. (2019)in Levashova et al. (2021);Baltica;Basu formation (precise)*;571;B;;;570±2, 573±2;Clat/Clong
 B7;Basu-Kukkarauk formation -C*;570±2, 573±2;571;;54;57;-8.6;192.4;5.8;B;Golovanova et al. (2011) age: Razumovskii et al. (2019)in Levashova et al. (2021);Baltica;Basu-Kukkarauk formation -C*;571;B;;;570±2, 573±2;Clat/Clong
 B8;Egersund dykes;616±3, 616±3;616;;58.8;5.9;20.8;89;7.6;A;Xue et al. (2026);Baltica;Egersund dykes;616;A;;;616±3, 616±3;PLAT/PLONG
 B9;Bakeevo formation*;630-650;640;;54.94;58.16;51.5;308.8;5.9;B;Lubnina et al. (2014) age: Zaitseva et al. (2019);Baltica;Bakeevo formation*;640;B;;;630-650;Clat/Clong
 B10;Kurgashlya formation*;>700 Ma;680;;53.32;57.53;59.8;334.2;5.3;B;Lubnina et al. (2014) age: Zaitseva et al. (2019);Baltica;Kurgashlya formation*;680;B;;;>700 Ma;Clat/Clong
-B11;Hunnedalen Dykes;848 ± 27, 855 ± 59;848;;58.900002;7;-41;222;15.6;C+;Walderhaug et al. (1999);Baltica;Hunnedalen Dykes;848;C+;;;848 ± 27, 855 ± 59;PLAT/PLONG
+B11;Hunnedalen Dykes;848±27, 855±59;848;;58.900002;7;-41;222;15.6;C+;Walderhaug et al. (1999);Baltica;Hunnedalen Dykes;848;C+;;;848±27, 855±59;PLAT/PLONG
 B12;MEAN Katav Formation*;;850;;54.5;57.5;43.7;164.6;6.9;B;Pavlov and Gallet (2010), Golovanova et al. (2023);Baltica;MEAN Katav Formation*;850;B;;;;Clat/Clong
-B13;Southwestern Telemark lithotectonic unit;957 ± 6, 910 ± 5, 898 ± 1, 854 ± 15;900;;58.5;7.4;-46.2;209.4;12;C+;Kulakov et al. (2022);Baltica;Southwestern Telemark lithotectonic unit;900;C+;;;957 ± 6, 910 ± 5, 898 ± 1, 854 ± 15;PLAT/PLONG
-B14;MEAN Rogaland igneous cx;931 ± 3, 916 +12/-14, 931 ± 7;902.5;;58.5;6.1;-38.9;213.1;4.2;B;Brown and McEnroe (2004),Walderhaug et al. (2007) , Brown and McEnroe (2015), Brown et al. (2024);Baltica;MEAN Rogaland igneous cx;902.5;B;;;931 ± 3, 916 +12/-14, 931 ± 7;PLAT/PLONG
+B13;Southwestern Telemark lithotectonic unit;957±6, 910±5, 898±1, 854±15;900;;58.5;7.4;-46.2;209.4;12;C+;Kulakov et al. (2022);Baltica;Southwestern Telemark lithotectonic unit;900;C+;;;957±6, 910±5, 898±1, 854±15;PLAT/PLONG
+B14;MEAN Rogaland igneous cx;931±3, 916+12/-14, 931±7;902.5;;58.5;6.1;-38.9;213.1;4.2;B;Brown and McEnroe (2004),Walderhaug et al. (2007) , Brown and McEnroe (2015), Brown et al. (2024);Baltica;MEAN Rogaland igneous cx;902.5;B;;;931±3, 916+12/-14, 931±7;PLAT/PLONG
 B15;Bratton and Algon Igneous Rocks;916±11;916;11;57.920399;11.7247;5;249;3.87298334621;B;Stearn and Piper (1984) age: Scherstén et al. (2000);Baltica;Bratton and Algon Igneous Rocks;916;B;;;916±11;PLAT/PLONG
-B16;Blekinge-Dalarna dykes/ Group A;938 ± 4, 946 ± 1, 951 ± 5, 945.7 ± 1.2, 935 ± 3,;943;;59.5;13.6;-2.5;239.6;5.8;A;Gong et al. (2018);Baltica;Blekinge-Dalarna dykes/ Group A;943;A;;;938 ± 4, 946 ± 1, 951 ± 5, 945.7 ± 1.2, 935 ± 3,;PLAT/PLONG
-B17;Dykes of central and southern Sweden;939 ± 3, 938 ± 4, 946 ± 1, 945.7 ± 1.2, 935 ± 3;945;;58.4;14.2;-0.9;240.7;6.7;A;Elming et al. (2014);Baltica;Dykes of central and southern Sweden;945;A;;;939 ± 3, 938 ± 4, 946 ± 1, 945.7 ± 1.2, 935 ± 3;PLAT/PLONG
-B18;Blekinge-Dalarna dykes/ Group B;971 ± 7;971;7;61.2;13.6;-27;230.4;14.9;C+;Gong et al. (2018);Baltica;Blekinge-Dalarna dykes/ Group B;971;C+;;;971 ± 7;PLAT/PLONG
-B19;Central Telemark lithotectonic unit;1023 ± 5, 1008 ± 22, 961 ± 13;1000;;59.4;8.1;-17.4;229.8;6.5;C+;Kulakov et al. (2022);Baltica;Central Telemark lithotectonic unit;1000;C+;;;1023 ± 5, 1008 ± 22, 961 ± 13;PLAT/PLONG
-B20;Laanila-Ristijarvi Dykes;1042 ± 50, 1013 ± 32;1043.5;;68.699997;28.1;-2.1;212.199997;13.8;B;Mertanen et al. (1996);Baltica;Laanila-Ristijarvi Dykes;1043.5;B;;;1042 ± 50, 1013 ± 32;PLAT/PLONG
-B21;Bamble lithotectonic unit;1101 ± 4, 1041 ± 1;1090;;58.9;9.4;-6.6;218.4;6.1;C+;Kulakov et al. (2022);Baltica;Bamble lithotectonic unit;1090;C+;;;1101 ± 4, 1041 ± 1;PLAT/PLONG
+B16;Blekinge-Dalarna dykes/ Group A;938±4, 946±1, 951±5, 945.7±1.2, 935±3,;943;;59.5;13.6;-2.5;239.6;5.8;A;Gong et al. (2018);Baltica;Blekinge-Dalarna dykes/ Group A;943;A;;;938±4, 946±1, 951±5, 945.7±1.2, 935±3,;PLAT/PLONG
+B17;Dykes of central and southern Sweden;939±3, 938±4, 946±1, 945.7±1.2, 935±3;945;;58.4;14.2;-0.9;240.7;6.7;A;Elming et al. (2014);Baltica;Dykes of central and southern Sweden;945;A;;;939±3, 938±4, 946±1, 945.7±1.2, 935±3;PLAT/PLONG
+B18;Blekinge-Dalarna dykes/ Group B;971±7;971;7;61.2;13.6;-27;230.4;14.9;C+;Gong et al. (2018);Baltica;Blekinge-Dalarna dykes/ Group B;971;C+;;;971±7;PLAT/PLONG
+B19;Central Telemark lithotectonic unit;1023±5, 1008±22, 961±13;1000;;59.4;8.1;-17.4;229.8;6.5;C+;Kulakov et al. (2022);Baltica;Central Telemark lithotectonic unit;1000;C+;;;1023±5, 1008±22, 961±13;PLAT/PLONG
+B20;Laanila-Ristijarvi Dykes;1042±50, 1013±32;1043.5;;68.699997;28.1;-2.1;212.199997;13.8;B;Mertanen et al. (1996);Baltica;Laanila-Ristijarvi Dykes;1043.5;B;;;1042±50, 1013±32;PLAT/PLONG
+B21;Bamble lithotectonic unit;1101±4, 1041±1;1090;;58.9;9.4;-6.6;218.4;6.1;C+;Kulakov et al. (2022);Baltica;Bamble lithotectonic unit;1090;C+;;;1101±4, 1041±1;PLAT/PLONG
 B22;Salla Dyke (width 60-100 m);1122±5;1122;5;66.8;28.8;70.6;111.6;8.09938269253;B;(Salminen et al., 2009);Baltica;Salla Dyke (width 60-100 m);1122;B;;;1122±5;PLAT/PLONG
-B23;MEAN post-Jotnian intrusions;1247.4 ± 2.2;1258;;62.56;17.41;-2.2;160.5;3.2;A;Elming and Mattsson (2001), Salminen et al. (2023);Baltica;MEAN post-Jotnian intrusions;1258;A;;;1247.4 ± 2.2;PLAT/PLONG
+B23;MEAN post-Jotnian intrusions;1247.4±2.2;1258;;62.56;17.41;-2.2;160.5;3.2;A;Elming and Mattsson (2001), Salminen et al. (2023);Baltica;MEAN post-Jotnian intrusions;1258;A;;;1247.4±2.2;PLAT/PLONG
 B24;Bornholm Group I dykes;1326±10;1326;10;55.2;14.7;5;166;6.6;A;Luoto et al. (2021);Baltica;Bornholm Group I dykes;1326;A;;;1326±10;PLAT/PLONG
-B25;Mashak suite;1366 ± 6, 1384 ± 3;1375.5;;54;57;1.8;193;14.8;B;Lubnina (2009);Baltica;Mashak suite;1375.5;B;;;1366 ± 6, 1384 ± 3;PLAT/PLONG
-B26;Lake Ladoga basalt/ sill/ dykes;1452 ± 12;1452;12;61.5;31.2;15.2;177.1;5.5;A;Lubnina et al. (2010);Baltica;Lake Ladoga basalt/ sill/ dykes;1452;A;;;1452 ± 12;PLAT/PLONG
+B25;Mashak suite;1366±6, 1384±3;1375.5;;54;57;1.8;193;14.8;B;Lubnina (2009);Baltica;Mashak suite;1375.5;B;;;1366±6, 1384±3;PLAT/PLONG
+B26;Lake Ladoga basalt/ sill/ dykes;1452±12;1452;12;61.5;31.2;15.2;177.1;5.5;A;Lubnina et al. (2010);Baltica;Lake Ladoga basalt/ sill/ dykes;1452;A;;;1452±12;PLAT/PLONG
 B27;Western Dalarna intrusions;1465±5, 1474±4, 1461.7±1.0, 1461.2±1.2, 1461.2±2.2;1465;;60.8;14.5;26.1;177.8;4.2;A;Gong et al. (2026);Baltica;Western Dalarna intrusions;1465;A;;;1465±5, 1474±4, 1461.7±1.0, 1461.2±1.2, 1461.2±2.2;PLAT/PLONG
-B28;MEAN Bunkris/Glysjon/Oje;1461.2 ± 1.2 Ma, 1474 ± 2;1469;;61.5;13.5;28.3;179.8;13.2;B;Mulder (1971), Piper and Smith (1980), Bylund (1985), Piper (1992) age:Lundström et al. (2002), Söderlund et al. (2005);Baltica;MEAN Bunkris/Glysjon/Oje;1469;B;;;1461.2 ± 1.2 Ma, 1474 ± 2;PLAT/PLONG
-B29;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1497 ± 6, 1500 ± 19, 1505 ± 12, 1514 ± 5 Andersson 1997b, Andersson et al. 2001;1499;;62;17;12.7;190.1;10.2;A;Salminen et al. (2021);Baltica;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1499;A;;;1497 ± 6, 1500 ± 19, 1505 ± 12, 1514 ± 5 Andersson 1997b, Andersson et al. 2001;PLAT/PLONG
-B30;Ragunda Formation;1514±5, 1505+-12, 1514±5, 1505+-12;1506;;63.299999;16.1;51.599998;166.600006;7.12249956125;B;Piper (1979) age: Persson (1999);Baltica;Ragunda Formation;1506;B;;;1514±5, 1505+-12, 1514±5, 1505+-12;PLAT/PLONG
-B31;Ragunda dykes + rapakivi (group 2);1505 ± 12, 1514 ± 5;1510;;62;17;55.6;164.2;7.8;A;Salminen et al. (2021);Baltica;Ragunda dykes + rapakivi (group 2);1510;A;;;1505 ± 12, 1514 ± 5;PLAT/PLONG
+B28;MEAN Bunkris/Glysjon/Oje;1461.2±1.2 Ma, 1474±2;1469;;61.5;13.5;28.3;179.8;13.2;B;Mulder (1971), Piper and Smith (1980), Bylund (1985), Piper (1992) age:Lundström et al. (2002), Söderlund et al. (2005);Baltica;MEAN Bunkris/Glysjon/Oje;1469;B;;;1461.2±1.2 Ma, 1474±2;PLAT/PLONG
+B29;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1497±6, 1500±19, 1505±12, 1514±5;1499;;62;17;12.7;190.1;10.2;A;Salminen et al. (2021);Baltica;Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi);1499;A;;;1497±6, 1500±19, 1505±12, 1514±5;PLAT/PLONG
+B30;Ragunda Formation;1514±5, 1505±12, 1514±5, 1505±12;1506;;63.299999;16.1;51.599998;166.600006;7.12249956125;B;Piper (1979) age: Persson (1999);Baltica;Ragunda Formation;1506;B;;;1514±5, 1505±12, 1514±5, 1505±12;PLAT/PLONG
+B31;Ragunda dykes + rapakivi (group 2);1505±12, 1514±5;1510;;62;17;55.6;164.2;7.8;A;Salminen et al. (2021);Baltica;Ragunda dykes + rapakivi (group 2);1510;A;;;1505±12, 1514±5;PLAT/PLONG
 B32;Satakunta dyke swarm -C;1575.9±3, 1569±3, 1577±12;1578;;62;21.5;29.3;188.1;6.6;A;Salminen et al. (2014b) age: Salminen et al. (2016b);Baltica;Satakunta dyke swarm -C;1578;A;;;1575.9±3, 1569±3, 1577±12;PLAT/PLONG
 B33;Åland dyke swarm;1575.9±3, 1569±3, 1577±12;1578;;60;20;24.1;192.9;3.3;A;Salminen et al. (2016b);Baltica;Åland dyke swarm;1578;A;;;1575.9±3, 1569±3, 1577±12;PLAT/PLONG
 B34;Hoting basic dykes;1614±24;1614;24;64.2;16.2;21.9;146.7;13.7;B;Elming et al. (2009);Baltica;Hoting basic dykes;1614;B;;;1614±24;PLAT/PLONG
-B35;Häme + E-W Satakunta;1642 ±2, 1647 ± 14, 1639 ± 3;1642;;61;24;26.3;209.1;10.9;A;Salminen et al. (2021a) age: Luttinen et al. (2022);Baltica;Häme + E-W Satakunta;1642;A;;;1642 ±2, 1647 ± 14, 1639 ± 3;PLAT/PLONG
-B36;Häme dyke swarm;1642 ±2, 1647 ± 14,1639 ± 3;1647;;61.4;25.1;23.6;209.8;14.7;B;Salminen et al. (2017) age: Luttinen et al. (2022);Baltica;Häme dyke swarm;1647;B;;;1642 ±2, 1647 ± 14,1639 ± 3;PLAT/PLONG
-B37;Turinge gabbro-diabase;1700 ± 4, 1703 ± 6, 1687 ± 13;1700;;63;15;51.6;220.2;4.8;A;(Elming et al., 2019);Baltica;Turinge gabbro-diabase;1700;A;;;1700 ± 4, 1703 ± 6, 1687 ± 13;PLAT/PLONG
+B35;Häme + E-W Satakunta;1642±2, 1647±14, 1639±3;1642;;61;24;26.3;209.1;10.9;A;Salminen et al. (2021a) age: Luttinen et al. (2022);Baltica;Häme + E-W Satakunta;1642;A;;;1642±2, 1647±14, 1639±3;PLAT/PLONG
+B36;Häme dyke swarm;1642±2, 1647±14,1639±3;1647;;61.4;25.1;23.6;209.8;14.7;B;Salminen et al. (2017) age: Luttinen et al. (2022);Baltica;Häme dyke swarm;1647;B;;;1642±2, 1647±14,1639±3;PLAT/PLONG
+B37;Turinge gabbro-diabase;1700±4, 1703±6, 1687±13;1700;;63;15;51.6;220.2;4.8;A;(Elming et al., 2019);Baltica;Turinge gabbro-diabase;1700;A;;;1700±4, 1703±6, 1687±13;PLAT/PLONG
 S1;Volyn-Dniestr-Bug intrusions E;1722±12;1722;12;50;29.6;10.7;163.2;10.2;B;Elming et al. (2010);Sarmatia;Volyn-Dniestr-Bug intrusions E;1722;B;;;1722±12;PLAT/PLONG
 B38;MEAN Ropruchey sill;1751±3;1751;3;61.4;35.3;39.1;217;8.6;B;Fedotova et al. (1999) age: Lubnina et al. (2012);Baltica;MEAN Ropruchey sill;1751;B;;;1751±3;PLAT/PLONG
 S2;Volyn-Dniestr-Bug intrusions C+D;1770-1740;1755;;50.6;28.6;26.5;169.1;3.9;A;Elming et al. (2010);Sarmatia;Volyn-Dniestr-Bug intrusions C+D;1755;A;;;1770-1740;PLAT/PLONG
 B39;Shoksha Sandstones;pre-1770±12, pre-1770±12 1751±3;1775;;61.299999;33.799999;46.8;221.7;3.99374510954;B;Pisarevsky and Sokolov (2001) age: Lubnina et al. (2012);Baltica;Shoksha Sandstones;1775;B;;;pre-1770±12, pre-1770±12 1751±3;Clat/Clong
-B40;Småland intrusives -C;1776.5, 1780 ± 3, 1776 +8/-7;1776.5;;57.1;15.7;45.7;182.7;8;B;Pisarevsky and Bylund (2010);Baltica;Småland intrusives -C;1776.5;B;;;1776.5, 1780 ± 3, 1776 +8/-7;PLAT/PLONG
-B41;Hoting gabbro;1786+-10;1786;10;64.2;16.2;43;233.3;10.9;A;Elming et al. (2009);Baltica;Hoting gabbro;1786;A;;;1786+-10;PLAT/PLONG
+B40;Småland intrusives -C;1776.5, 1780±3, 1776 +8/-7;1776.5;;57.1;15.7;45.7;182.7;8;B;Pisarevsky and Bylund (2010);Baltica;Småland intrusives -C;1776.5;B;;;1776.5, 1780±3, 1776 +8/-7;PLAT/PLONG
+B41;Hoting gabbro;1786±10;1786;10;64.2;16.2;43;233.3;10.9;A;Elming et al. (2009);Baltica;Hoting gabbro;1786;A;;;1786±10;PLAT/PLONG
 F1;Lake Ladoga/ Mean intr. & dykes/ A;1802±17, 1800±6, 1777±33;1800;;61.3;30;50.9;229.1;7.2;B;Mertanen et al. (2006a);Fennoscandia;Lake Ladoga/ Mean intr. & dykes/ A;1800;B;;;1802±17, 1800±6, 1777±33;PLAT/PLONG
 F2;Notträsk gabbro;1806±6;1806;6;65.83;21.83;43.5;216.2;6.1;C+;Elming (1985) age: Sadeghi and Hellström (2017);Fennoscandia;Notträsk gabbro;1806;C+;;;1806±6;PLAT/PLONG
-F3;Eastern Murmansk sills;1860 ± 4, 1863 ± 7, 1857 ± 20, 1889 ± 57, 1865 ± 8,;1860;;68.5;38.2;54.7;234.7;5.2;B;Veselovskiy et al. (2019);Fennoscandia;Eastern Murmansk sills;1860;B;;;1860 ± 4, 1863 ± 7, 1857 ± 20, 1889 ± 57, 1865 ± 8,;PLAT/PLONG
-F4;Keuruu dykes;1867 ± 8, 1870 ± 9;1869;;62.3;24.7;45.7;230.9;5.5;B;Klein et al. (2016);Fennoscandia;Keuruu dykes;1869;B;;;1867 ± 8, 1870 ± 9;PLAT/PLONG
-F5;Svecofennian gabbro intrusions;1886 ± 5, 1883 ± 8;1885;;63.9;25.08;46.9;237.5;3.5;B;Luoto et al. (2023);Fennoscandia;Svecofennian gabbro intrusions;1885;B;;;1886 ± 5, 1883 ± 8;PLAT/PLONG
+F3;Eastern Murmansk sills;1860 ±4, 1863 ±7, 1857 ±20, 1889 ±57, 1865 ±8;1860;;68.5;38.2;54.7;234.7;5.2;B;Veselovskiy et al. (2019);Fennoscandia;Eastern Murmansk sills;1860;B;;;1860 ±4, 1863 ±7, 1857 ±20, 1889 ±57, 1865 ±8;PLAT/PLONG
+F4;Keuruu dykes;1867±8, 1870±9;1869;;62.3;24.7;45.7;230.9;5.5;B;Klein et al. (2016);Fennoscandia;Keuruu dykes;1869;B;;;1867±8, 1870±9;PLAT/PLONG
+F5;Svecofennian gabbro intrusions;1886±5, 1883±8;1885;;63.9;25.08;46.9;237.5;3.5;B;Luoto et al. (2023);Fennoscandia;Svecofennian gabbro intrusions;1885;B;;;1886±5, 1883±8;PLAT/PLONG
 Ko1;Tsuomasvarri Gabbro-Diorite Intrusion;1931±2;1931;2;69.900002;28.299999;40.200001;247.300003;6.01581249708;B;Mertanen and Pesonen (1994);Kola;Tsuomasvarri Gabbro-Diorite Intrusion;1931;B;;;1931±2;PLAT/PLONG
-Ka1;Onega 1975 Ma Intrusions;1970± 3, 1976± 9;1976;;62.1;34;44.4;101.5;6.3;A;Lubnina et al. (2017);Karelia;Onega 1975 Ma Intrusions;1976;A;;;1970± 3, 1976± 9;PLAT/PLONG
+Ka1;Onega 1975 Ma Intrusions;1970±3, 1976± 9;1976;;62.1;34;44.4;101.5;6.3;A;Lubnina et al. (2017);Karelia;Onega 1975 Ma Intrusions;1976;A;;;1970±3, 1976± 9;PLAT/PLONG
 S3;Volyn-Dniestr-Bug intrusions B;;2000;;50.9;27.4;64.4;140.4;12.7;B;Elming et al. (2010);Sarmatia;Volyn-Dniestr-Bug intrusions B;2000;B;;;;PLAT/PLONG
 Ko2;Kuetsyarvi Formation;2058±6;2060;;69.5;29.5;24.7;300.8;16.4042677374;B;Torsvik and Meert (1995) age: Melezhik et al. (2007);Kola;Kuetsyarvi Formation;2060;B;;;2058±6;PLAT/PLONG
-S4;Volyn-Dniestr-Bug intrusions A-group;2061 ± 20;2061;20;49.6;29.8;15.7;182.9;13.7;B;Elming et al. (2010);Sarmatia;Volyn-Dniestr-Bug intrusions A-group;2061;B;;;2061 ± 20;PLAT/PLONG
-Ka2;Varpaisjärvi dolerites & basement;2295 ± 5;2295;5;63.4;27.8;-17.4;262.3;9.8;B;Mertanen et al. (2006b);Karelia;Varpaisjärvi dolerites & basement;2295;B;;;2295 ± 5;PLAT/PLONG
-Ka3;Taivalkoski 2.3 Ga dyke;2339 ± 18;2339;18;65.5;28.1;20.4;257.3;6.3;C+;Salminen et al. (2014a);Karelia;Taivalkoski 2.3 Ga dyke;2339;C+;;;2339 ± 18;PLAT/PLONG
-Ka4;Kivakka intrusion;2444 ± 1, 2443 ± 5;2443;;65;30.6;-16.6;253.7;7.6;B;Lubnina et al. (2025);Karelia;Kivakka intrusion;2443;B;;;2444 ± 1, 2443 ± 5;PLAT/PLONG
+S4;Volyn-Dniestr-Bug intrusions A-group;2061±20;2061;20;49.6;29.8;15.7;182.9;13.7;B;Elming et al. (2010);Sarmatia;Volyn-Dniestr-Bug intrusions A-group;2061;B;;;2061±20;PLAT/PLONG
+Ka2;Varpaisjärvi dolerites & basement;2295±5;2295;5;63.4;27.8;-17.4;262.3;9.8;B;Mertanen et al. (2006b);Karelia;Varpaisjärvi dolerites & basement;2295;B;;;2295±5;PLAT/PLONG
+Ka3;Taivalkoski 2.3 Ga dyke;2339±18;2339;18;65.5;28.1;20.4;257.3;6.3;C+;Salminen et al. (2014a);Karelia;Taivalkoski 2.3 Ga dyke;2339;C+;;;2339±18;PLAT/PLONG
+Ka4;Kivakka intrusion;2444±1, 2443±5;2443;;65;30.6;-16.6;253.7;7.6;B;Lubnina et al. (2025);Karelia;Kivakka intrusion;2443;B;;;2444±1, 2443±5;PLAT/PLONG
 Ka5;Karelian Dykes;2446±5;2446;5;66;30.700001;-19.9;278.700012;6.1;B;Mertanen et al. (1999) age: Vuollo and Huhma (2005);Karelia;Karelian Dykes;2446;B;;;2446±5;PLAT/PLONG
-Ka6;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449 ± 1;2449;1;61.94;36.05;14.3;68.5;9.27954740276;B;Mertanen et al. (2006c), Shcherbakova et al. (2017) age: Bleeker et al. (2008);Karelia;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449;B;;;2449 ± 1;PLAT/PLONG
-Ka7;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;"2505 ± 5; 2510.6±1.5, 2510.6±1.5; 2505 ± 5";2511;;61.94;36.05;26.2;221.9;4.94974746831;B;Mertanen et al. (2006c), Shcherbakova et al. (2017) age:Bleeker et al. (2008), Stepanova et al. (2026);Karelia;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;2511;B;;;"2505 ± 5; 2510.6±1.5, 2510.6±1.5; 2505 ± 5";PLAT/PLONG
+Ka6;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449±1;2449;1;61.94;36.05;14.3;68.5;9.27954740276;B;Mertanen et al. (2006c), Shcherbakova et al. (2017) age: Bleeker et al. (2008);Karelia;Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*;2449;B;;;2449±1;PLAT/PLONG
+Ka7;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;"2505±5; 2510.6±1.5, 2510.6±1.5; 2505 ± 5";2511;;61.94;36.05;26.2;221.9;4.94974746831;B;Mertanen et al. (2006c), Shcherbakova et al. (2017) age:Bleeker et al. (2008), Stepanova et al. (2026);Karelia;Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke;2511;B;;;"2505±5; 2510.6±1.5, 2510.6±1.5; 2505 ± 5";PLAT/PLONG
