@@ -238,7 +238,7 @@ def build_page(frame, pole_dir=None):
     th {{ background:#eef3fa; text-align:left; padding:12px 10px; position:sticky; top:0; z-index:1; white-space:nowrap; }}
     td {{ padding:11px 10px; border-top:1px solid #e2e8f0; vertical-align:top; }}
     td:not(:nth-child(2)):not(:last-child) {{ white-space:nowrap; }}
-    td.unit {{ min-width:210px; max-width:340px; overflow-wrap:anywhere; }}
+    td.unit {{ min-width:400x; max-width:none; overflow-wrap:anywhere; }}
     tr:hover {{ background:#f8fbff; }}
     .unit a, .code a {{ color:#075ec9; text-decoration:underline; }}
     .ref { min-width:400px; max-width:none; overflow-wrap:anywhere; }
