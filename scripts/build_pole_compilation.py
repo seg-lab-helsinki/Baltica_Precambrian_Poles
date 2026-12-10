@@ -241,7 +241,7 @@ def build_page(frame, pole_dir=None):
     td.unit {{ min-width:210px; max-width:340px; overflow-wrap:anywhere; }}
     tr:hover {{ background:#f8fbff; }}
     .unit a, .code a {{ color:#075ec9; text-decoration:underline; }}
-    .ref {{ min-width:230px; max-width:310px; overflow-wrap:anywhere; }}
+    .ref { min-width:400px; max-width:none; overflow-wrap:anywhere; }
     .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; }}
     .grade-a {{ background:#d6f7df; color:#085b20; }}
     .grade-b {{ background:#dbeafe; color:#123f8c; }}
