@@ -185,47 +185,41 @@ def build_page(frame, pole_dir=None):
         code = safe(row["Code"])
         unit_html = safe(unit)
         link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
+        if link:
+            code = (
+                f'<a href="{safe(link)}" title="{safe(unit)}" '
+                f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
+            )
+            unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
+            links += 1
+        else:
+            code = f'<span title="{safe(unit)}">{code}</span>'
+        grade = "" if pd.isna(row["Rating"]) else str(row["Rating"]).strip()
+        grade_class = {"A": "grade-a", "B": "grade-b", "C+": "grade-c"}.get(grade, "")
+        age_with_error = fmt_age_description(row)
+        search = " ".join(
+            str(row[column])
+            for column in required + ["Terrane", error_column]
+            if pd.notna(row[column])
+        ) + " " + age_with_error
 
-    if link:
-    code = (
-        f'<a href="{safe(link)}" title="{safe(unit)}" '
-        f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
-    )
-    unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
-    links += 1
-else:
-    code = f'<span title="{safe(unit)}">{code}</span>'
+        # Exactly eleven cells, in the same order as HEADINGS.
+        cells = [
+            ("code", code),
+            ("unit", unit_html),
+            ("", fmt_num(row["Age_Ma"])),
+            ("age", safe(age_with_error)),
+            ("", fmt_num(row["S_LAT"], 2)),
+            ("", fmt_num(row["S_LONG"], 2)),
+            ("", fmt_num(row["P_LAT"], 2)),
+            ("", fmt_num(row["P_LONG"], 2)),
+            ("", fmt_num(row["A95"], 2)),
+            ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
+            ("ref", safe(row["Reference"])),
+        ]
+        td = "".join(f'<td class="{class_name}">{cell}</td>' for class_name, cell in cells)
+        rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
 
-grade = "" if pd.isna(row["Rating"]) else str(row["Rating"]).strip()
-grade_class = {"A": "grade-a", "B": "grade-b", "C+": "grade-c"}.get(grade, "")
-age_with_error = fmt_age_description(row)
-
-search = " ".join(
-    str(row[column])
-    for column in required + ["Terrane", error_column]
-    if pd.notna(row[column])
-) + " " + age_with_error
-
-cells = [
-    ("code", code),
-    ("unit", unit_html),
-    ("", fmt_num(row["Age_Ma"])),
-    ("age", safe(age_with_error)),
-    ("", fmt_num(row["S_LAT"], 2)),
-    ("", fmt_num(row["S_LONG"], 2)),
-    ("", fmt_num(row["P_LAT"], 2)),
-    ("", fmt_num(row["P_LONG"], 2)),
-    ("", fmt_num(row["A95"], 2)),
-    ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
-    ("ref", safe(row["Reference"])),
-]
-
-td = "".join(
-    f'<td class="{class_name}">{cell}</td>'
-    for class_name, cell in cells
-)
-
-rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
     count = len(frame)
     print(f"Table: {count} poles; {links} linked assessment pages; {count - links} unlinked codes.")
     headers = "".join(f'<th scope="col">{safe(heading)}</th>' for heading in HEADINGS)
@@ -244,12 +238,12 @@ rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
     nav a {{ display:block; color:#06152f; text-decoration:none; font-weight:650; padding:10px 12px; border-radius:10px; margin:3px 0; }}
     nav a.active {{ color:#1455d9; background:#dce9ff; }}
     nav a:hover {{ background:#eef3fa; }}
-    main {{ min-width:0; padding:48px 20px 70px; max-width:none; }}
+    main {{ min-width:0; padding:48px 56px 70px; max-width:1320px; }}
     h2 {{ font-size:42px; margin:0 0 18px; letter-spacing:-.03em; }}
     .intro {{ font-size:18px; line-height:1.55; max-width:950px; margin-bottom:22px; }}
     .card {{ background:white; border-radius:22px; padding:28px; box-shadow:0 14px 38px rgba(15,23,42,.08); }}
     .table-wrap {{ overflow:auto; border:1px solid #d8e0ee; border-radius:14px; }}
-table {{ border-collapse:collapse; width:100%; min-width:1600px; font-size:14px; }}
+    table {{ border-collapse:collapse; width:100%; min-width:1260px; font-size:14px; }}
     th {{ background:#eef3fa; text-align:left; padding:12px 10px; position:sticky; top:0; z-index:1; white-space:nowrap; }}
     td {{ padding:11px 10px; border-top:1px solid #e2e8f0; vertical-align:top; }}
     td:not(:nth-child(2)):not(:nth-child(4)):not(:last-child) {{ white-space:nowrap; }}
@@ -257,7 +251,7 @@ table {{ border-collapse:collapse; width:100%; min-width:1600px; font-size:14px;
     td.age {{ min-width:180px; max-width:340px; overflow-wrap:anywhere; }}
     tr:hover {{ background:#f8fbff; }}
     .unit a, .code a {{ color:#075ec9; text-decoration:underline; }}
-.ref {{ min-width:400px; max-width:none; overflow-wrap:anywhere; }}
+    .ref {{ min-width:230px; max-width:310px; overflow-wrap:anywhere; }}
     .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; }}
     .grade-a {{ background:#d6f7df; color:#085b20; }}
     .grade-b {{ background:#dbeafe; color:#123f8c; }}
