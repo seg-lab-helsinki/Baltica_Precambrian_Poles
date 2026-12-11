@@ -215,7 +215,7 @@ def build_page(frame, pole_dir=None):
             ("", fmt_num(row["P_LONG"], 2)),
             ("", fmt_num(row["A95"], 2)),
             ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
-            ("ref", safe(row["Reference"])),
+            ("ref", safe(row["Reference"]).replace(",", "<br>")),
         ]
         td = "".join(f'<td class="{class_name}">{cell}</td>' for class_name, cell in cells)
         rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
