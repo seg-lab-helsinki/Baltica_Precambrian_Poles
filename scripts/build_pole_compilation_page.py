@@ -187,20 +187,12 @@ def build_page(frame, pole_dir=None):
         link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
 
     if link:
-        code = (
-            f'<a href="{safe(link)}" title="{safe(unit)}" '
-            f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
-        )
-        unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
-        links += 1
-    else:
-        if link:
-            code = (
-                f'<a href="{safe(link)}" title="{safe(unit)}" '
-                f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
-        )
-        unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
-        links += 1
+    code = (
+        f'<a href="{safe(link)}" title="{safe(unit)}" '
+        f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
+    )
+    unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
+    links += 1
 else:
     code = f'<span title="{safe(unit)}">{code}</span>'
 
