@@ -181,10 +181,10 @@ def build_page(frame, pole_dir=None):
     rows = []
     links = 0
     for _, row in frame.iterrows():
-    unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
-    code = safe(row["Code"])
-    unit_html = safe(unit)
-    link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
+        unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
+        code = safe(row["Code"])
+        unit_html = safe(unit)
+        link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
 
     if link:
         code = (
