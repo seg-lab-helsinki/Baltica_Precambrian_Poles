@@ -252,7 +252,7 @@ def build_page(frame, pole_dir=None):
     tr:hover {{ background:#f8fbff; }}
     .unit a, .code a {{ color:#075ec9; text-decoration:underline; }}
     .ref {{ min-width:500px; max-width:700px; white-space:normal; overflow-wrap:anywhere; }}
-    .ref br { display:block; }
+    .ref br {{ display:block; }}
     .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; }}
     .grade-a {{ background:#d6f7df; color:#085b20; }}
     .grade-b {{ background:#dbeafe; color:#123f8c; }}
