@@ -215,8 +215,7 @@ def build_page(frame, pole_dir=None):
             ("", fmt_num(row["P_LONG"], 2)),
             ("", fmt_num(row["A95"], 2)),
             ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
-            ("ref", safe(row["Reference"]).replace(",", "<br>")),
-        ]
+            ("ref", safe(row["Reference"]) .replace(" age:", "<br>Age: ") .replace(",", "<br>")),
         td = "".join(f'<td class="{class_name}">{cell}</td>' for class_name, cell in cells)
         rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
 
@@ -252,6 +251,7 @@ def build_page(frame, pole_dir=None):
     tr:hover {{ background:#f8fbff; }}
     .unit a, .code a {{ color:#075ec9; text-decoration:underline; }}
     .ref {{ min-width:500px; max-width:700px; white-space:normal; overflow-wrap:anywhere; }}
+    .ref strong {{ display:block; margin-top:6px; }}
     .ref br {{ display:block; }}
     .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; }}
     .grade-a {{ background:#d6f7df; color:#085b20; }}
