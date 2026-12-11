@@ -181,19 +181,20 @@ def build_page(frame, pole_dir=None):
     rows = []
     links = 0
     for _, row in frame.iterrows():
-        unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
-        code = safe(row["Code"])
-        unit_html = safe(unit)
-        link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
-       if link:
- code = (
-     f'<a href="{safe(link)}" title="{safe(unit)}" '
-     f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
- )
- unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
- links += 1
-        else:
-            code = f'<span title="{safe(unit)}">{code}</span>'
+    unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
+    code = safe(row["Code"])
+    unit_html = safe(unit)
+    link = find_assessment_page(unit, row["Age_Ma"], pole_dir, row["Code"])
+
+    if link:
+        code = (
+            f'<a href="{safe(link)}" title="{safe(unit)}" '
+            f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
+        )
+        unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
+        links += 1
+    else:
+        code = f'<span title="{safe(unit)}">{code}</span>'
         grade = "" if pd.isna(row["Rating"]) else str(row["Rating"]).strip()
         grade_class = {"A": "grade-a", "B": "grade-b", "C+": "grade-c"}.get(grade, "")
         age_with_error = fmt_age_description(row)
