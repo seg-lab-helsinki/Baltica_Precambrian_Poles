@@ -194,33 +194,46 @@ def build_page(frame, pole_dir=None):
         unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
         links += 1
     else:
-        code = f'<span title="{safe(unit)}">{code}</span>'
-        grade = "" if pd.isna(row["Rating"]) else str(row["Rating"]).strip()
-        grade_class = {"A": "grade-a", "B": "grade-b", "C+": "grade-c"}.get(grade, "")
-        age_with_error = fmt_age_description(row)
-        search = " ".join(
-            str(row[column])
-            for column in required + ["Terrane", error_column]
-            if pd.notna(row[column])
-        ) + " " + age_with_error
+        if link:
+    code = (
+        f'<a href="{safe(link)}" title="{safe(unit)}" '
+        f'aria-label="{safe(row["Code"])}: {safe(unit)}">{code}</a>'
+    )
+    unit_html = f'<a href="{safe(link)}">{unit_html}</a>'
+    links += 1
+else:
+    code = f'<span title="{safe(unit)}">{code}</span>'
 
-        # Exactly eleven cells, in the same order as HEADINGS.
-        cells = [
-            ("code", code),
-            ("unit", unit_html),
-            ("", fmt_num(row["Age_Ma"])),
-            ("age", safe(age_with_error)),
-            ("", fmt_num(row["S_LAT"], 2)),
-            ("", fmt_num(row["S_LONG"], 2)),
-            ("", fmt_num(row["P_LAT"], 2)),
-            ("", fmt_num(row["P_LONG"], 2)),
-            ("", fmt_num(row["A95"], 2)),
-            ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
-            ("ref", safe(row["Reference"])),
-        ]
-        td = "".join(f'<td class="{class_name}">{cell}</td>' for class_name, cell in cells)
-        rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
+grade = "" if pd.isna(row["Rating"]) else str(row["Rating"]).strip()
+grade_class = {"A": "grade-a", "B": "grade-b", "C+": "grade-c"}.get(grade, "")
+age_with_error = fmt_age_description(row)
 
+search = " ".join(
+    str(row[column])
+    for column in required + ["Terrane", error_column]
+    if pd.notna(row[column])
+) + " " + age_with_error
+
+cells = [
+    ("code", code),
+    ("unit", unit_html),
+    ("", fmt_num(row["Age_Ma"])),
+    ("age", safe(age_with_error)),
+    ("", fmt_num(row["S_LAT"], 2)),
+    ("", fmt_num(row["S_LONG"], 2)),
+    ("", fmt_num(row["P_LAT"], 2)),
+    ("", fmt_num(row["P_LONG"], 2)),
+    ("", fmt_num(row["A95"], 2)),
+    ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
+    ("ref", safe(row["Reference"])),
+]
+
+td = "".join(
+    f'<td class="{class_name}">{cell}</td>'
+    for class_name, cell in cells
+)
+
+rows.append(f'<tr data-search="{safe(search)}">{td}</tr>')
     count = len(frame)
     print(f"Table: {count} poles; {links} linked assessment pages; {count - links} unlinked codes.")
     headers = "".join(f'<th scope="col">{safe(heading)}</th>' for heading in HEADINGS)
