@@ -179,6 +179,7 @@ def build_baltica_poles(frame):
     corrected_lon = pick_column(columns, ["Clong", "Corrected longitude", "Corrected long"], required=False)
     a95 = pick_column(columns, ["A95", "Alpha95"])
     reference = pick_column(columns, ["Pole ref", "Reference", "References", "Authors"])
+    age_reference = pick_column(columns, ["Age ref"], required=False)
 
     current_terrane = ""
     rows, errors, excluded = [], [], []
@@ -226,6 +227,16 @@ def build_baltica_poles(frame):
             if (low is not None and low > nominal) or (high is not None and high < nominal):
                 raise ValueError("explicit age bounds do not bracket nominal age")
             ref = clean_text(row[reference])
+            age_ref = clean_text(row[age_reference]) if age_reference else ""
+
+           if age_ref:
+               age_ref = age_ref.strip()
+               if age_ref.lower().endswith(" in"):
+                   age_ref = age_ref[:-3].rstrip() + " in"
+               ref = f"{ref.rstrip(' ,;')} age: {age_ref}"
+
+    else:
+        ref = f"{ref} age: {age_ref}"
             if not ref:
                 raise ValueError("missing pole reference")
             age_description, age_half_width = age_description_and_error(
