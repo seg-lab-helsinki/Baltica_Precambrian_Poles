@@ -215,10 +215,13 @@ def build_page(frame, pole_dir=None):
             ("", fmt_num(row["P_LONG"], 2)),
             ("", fmt_num(row["A95"], 2)),
             ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
-            ("ref", 
-             safe(row["Reference"]) 
-             .replace(" age:", "<br>Age: ") 
-             .replace(",", "<br>")
+            ("ref",
+             safe(row["Reference"]).split(" age:")[0].replace(",", "<br>")
+             + (
+                "<br>Age: " + safe(row["Reference"]).split(" age:", 1)[1].replace(",", " ")
+                 if " age:" in safe(row["Reference"])
+                 else ""
+             )
             ),
 ]            
         td = "".join(f'<td class="{class_name}">{cell}</td>' for class_name, cell in cells)
