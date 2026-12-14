@@ -227,7 +227,7 @@ def build_baltica_poles(frame):
             if (low is not None and low > nominal) or (high is not None and high < nominal):
                 raise ValueError("explicit age bounds do not bracket nominal age")
              ref = clean_text(row[reference])
-            age_ref = clean_text(row[age_reference]) if age_reference else ""
+             age_ref = clean_text(row[age_reference]) if age_reference else ""
 
             if age_ref:
                 age_ref = age_ref.strip()
