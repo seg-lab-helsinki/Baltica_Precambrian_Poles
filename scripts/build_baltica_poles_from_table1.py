@@ -231,8 +231,6 @@ def build_baltica_poles(frame):
 
             if age_ref:
                 age_ref = age_ref.strip()
-                if age_ref.lower().endswith(" in"):
-                    age_ref = age_ref[:-3].rstrip() + " in"
                 ref = f"{ref.rstrip(' ,;')} age: {age_ref}"
 
     else:
