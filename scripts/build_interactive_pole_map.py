@@ -613,6 +613,31 @@ def main():
       h2 {{ font-size:32px; }}
       .map-frame {{ height:700px; }}
     }}
+    nav summary }}
+ display:block;
+ color:#06152f;
+ font-weight:650;
+ padding:10px 12px;
+ border-radius:10px;
+ cursor:pointer;
+ margin:3px 0;
+}}
+
+.assessment-list }}
+ max-height:330px;
+ overflow:auto;
+ border-left:2px solid #e2e8f0;
+ margin-left:12px;
+ padding-left:8px;
+}}
+
+.assessment-list a }}
+ font-size:13px;
+ padding:6px 8px;
+ color:#334155;
+ line-height:1.25;
+ font-weight:400 !important;
+}}
   </style>
 </head>
 <body>
@@ -625,7 +650,6 @@ def main():
     <a href="pole_compilation.html">Pole compilation</a>
     <a href="paleolatitude.html">Baltica paleolatitude through time</a>
     <a href="revisions_and_additions.html">Revisions and additions</a>
-    <details><summary>Pole Assessments</summary><div class="assessment-list">
     <details><summary>Pole Assessments</summary><div class="assessment-list"><a href="../pole_assessments/zigan_formation_clastic_rocks_c_548_1.html">Zigan formation clastic rocks C <span class="small">(548 Ma)</span></a>
 <a href="../pole_assessments/zigan_htc_thin_beds_548_2.html">Zigan HTC thin beds <span class="small">(548 Ma)</span></a>
 <a href="../pole_assessments/mean_vendian_sediments_556_3.html">MEAN Vendian sediments <span class="small">(556 Ma)</span></a>
