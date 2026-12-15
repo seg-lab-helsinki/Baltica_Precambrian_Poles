@@ -271,10 +271,14 @@ def build_page(frame, pole_dir=None):
     input {{ width:100%; box-sizing:border-box; padding:12px 14px; border:1px solid #cbd5e1; border-radius:12px; font-size:16px; margin-bottom:16px; }}
     .sr-only {{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }}
     @media(max-width:850px) {{
-      .layout {{ display:block; }}
-      nav {{ position:relative; height:auto; border-right:0; border-bottom:1px solid #d8e0ee; }}
-      h2 {{ font-size:34px; }}
-      nav summary {{
+    .layout {{ display:block; }}
+    nav {{ position:relative; height:auto; border-right:0; border-bottom:1px solid #d8e0ee; }}
+    h2 {{ font-size:34px; }}
+    main {{ padding:28px 20px 50px; }}
+    .card {{ padding:18px; }}
+    }}
+
+    nav summary {{
       display:block;
       color:#06152f;
       font-weight:650;
