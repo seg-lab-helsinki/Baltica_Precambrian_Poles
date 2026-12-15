@@ -274,10 +274,32 @@ def build_page(frame, pole_dir=None):
       .layout {{ display:block; }}
       nav {{ position:relative; height:auto; border-right:0; border-bottom:1px solid #d8e0ee; }}
       h2 {{ font-size:34px; }}
-      main {{ padding:28px 20px 50px; }}
-      .card {{ padding:18px; }}
-    }}
-  </style>
+      nav summary {{
+      display:block;
+      color:#06152f;
+      font-weight:650;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      margin:3px 0;
+      }}
+
+      .assessment-list {{
+      max-height:330px;
+      overflow:auto;
+      border-left:2px solid #e2e8f0;
+      margin-left:12px;
+      padding-left:8px;
+      }}
+
+      .assessment-list a {{
+      font-size:13px;
+      padding:6px 8px;
+      color:#334155;
+      line-height:1.25;
+      font-weight:400 !important;
+      }}
+      </style>
 </head>
 <body>
 <div class="layout">
