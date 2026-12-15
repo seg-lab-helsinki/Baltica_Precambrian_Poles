@@ -230,12 +230,10 @@ def build_baltica_poles(frame):
             age_ref = clean_text(row[age_reference]) if age_reference else ""
 
             if age_ref:
+                ref = ref.rstrip(" ,;")
                 age_ref = age_ref.strip()
-                if age_ref.lower().endswith(" in"):
-                    age_ref = age_ref[:-3].rstrip() + " in"
-                ref = f"{ref.rstrip(' ,;')} age: {age_ref}"
-            else:
                 ref = f"{ref} age: {age_ref}"
+            
             if not ref:
                 raise ValueError("missing pole reference")
             age_description, age_half_width = age_description_and_error(
