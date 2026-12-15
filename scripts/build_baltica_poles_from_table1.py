@@ -232,6 +232,7 @@ def build_baltica_poles(frame):
             if age_ref:
                 ref = ref.rstrip(" ,;")
                 age_ref = age_ref.strip()
+                age_ref = age_ref.replace(")in", ") in")
                 ref = f"{ref} age: {age_ref}"
             
             if not ref:
