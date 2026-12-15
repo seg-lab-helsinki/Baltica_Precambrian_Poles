@@ -17,6 +17,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import pandas as pd
+from site_level_common import assessment_href
 import folium
 from branca.colormap import linear
 from branca.element import MacroElement, Template
@@ -312,13 +313,15 @@ def marker_html(color, grade):
     """
 
 
-def assessment_link(pole_id="", unit="", age=""):
+def assessment_link(pole_id="", unit="", age="", code=None):
     """
     Try to link a marker to a pole-assessment page.
 
     The current Baltica_poles.csv may not contain pole_id, so this function
     also searches by normalized unit name.
     """
+    if code is not None:
+        return assessment_href(code, unit, REPO)
     pole_dir = REPO / "pole_assessments"
     if not pole_dir.exists():
         return ""
@@ -444,6 +447,7 @@ def main():
         pole_id = str(row[c_pid]).strip() if c_pid else ""
 
         link = assessment_link(
+            code=row[c_code] if c_code else None,
             pole_id=pole_id,
             unit=str(unit),
             age=str(row[c_age]) if pd.notna(row[c_age]) else "",

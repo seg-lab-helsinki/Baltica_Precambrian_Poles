@@ -1,0 +1,434 @@
+{
+  "description": "Explicit current pole-code to assessment-page and worksheet bindings. Ages in legacy filenames are not scientific inputs. display_antipode transforms a COPY of the whole VGP group for display only; source measurements stay unchanged.",
+  "poles": {
+    "B1": {
+      "unit": "MEAN Vendian sediments*",
+      "page": "mean_vendian_sediments_556_3.html",
+      "aliases": [],
+      "sheet": "MEAN Vendian sediments ",
+      "display_antipode": false
+    },
+    "B2": {
+      "unit": "Chernokamenskay group sediments -C*",
+      "page": "chernokamenskay_group_sediments_c_557_7.html",
+      "aliases": [],
+      "sheet": "Chernokamenskay group sediments",
+      "display_antipode": false
+    },
+    "B3": {
+      "unit": "Zigan formation clastic rocks -C",
+      "page": "zigan_formation_clastic_rocks_c_548_1.html",
+      "aliases": [],
+      "sheet": "Zigan formation clastic rocks C",
+      "display_antipode": false
+    },
+    "B4": {
+      "unit": "Zigan HTC thin beds",
+      "page": "zigan_htc_thin_beds_548_2.html",
+      "aliases": [],
+      "sheet": "Zigan HTC thin beds",
+      "display_antipode": false
+    },
+    "B5": {
+      "unit": "Volhyn lavas",
+      "page": "volhyn_lavas_571_12.html",
+      "aliases": [],
+      "sheet": "Volhyn lavas",
+      "display_antipode": false
+    },
+    "B6": {
+      "unit": "Basu formation (precise)*",
+      "page": "basu_formation_precise_560_8.html",
+      "aliases": [],
+      "sheet": "Basu formation  (precise)",
+      "display_antipode": false
+    },
+    "B7": {
+      "unit": "Basu-Kukkarauk formation -C*",
+      "page": "basu_kukkarauk_formation_c_562_9.html",
+      "aliases": [],
+      "sheet": "Basu Kukkarauk formation C",
+      "display_antipode": false
+    },
+    "B8": {
+      "unit": "Egersund dykes",
+      "page": "egersund_dykes_616_13.html",
+      "aliases": [],
+      "sheet": "Egersund dykes",
+      "display_antipode": false
+    },
+    "B9": {
+      "unit": "Bakeevo formation*",
+      "page": "bakeevo_formation_565_11.html",
+      "aliases": [],
+      "sheet": "Bakeevo formation",
+      "display_antipode": false
+    },
+    "B10": {
+      "unit": "Kurgashlya formation*",
+      "page": "kurgashlya_formation_565_10.html",
+      "aliases": [],
+      "sheet": "Kurgashlya formation",
+      "display_antipode": false
+    },
+    "B11": {
+      "unit": "Hunnedalen Dykes",
+      "page": "hunnedalen_dykes_848_15.html",
+      "aliases": [],
+      "sheet": "Hunnedalen Dykes",
+      "display_antipode": false
+    },
+    "B12": {
+      "unit": "MEAN Katav Formation*",
+      "page": "katav_formation_800_14.html",
+      "aliases": [],
+      "sheet": "Katav Formation",
+      "display_antipode": false
+    },
+    "B13": {
+      "unit": "Southwestern Telemark lithotectonic unit",
+      "page": "southwestern_telemark_lithotectonic_unit_900_16.html",
+      "aliases": [],
+      "sheet": "Southwestern Telemark lithotect",
+      "display_antipode": false
+    },
+    "B14": {
+      "unit": "MEAN Rogaland igneous cx",
+      "page": "mean_rogaland_igneous_cx_903_17.html",
+      "aliases": [],
+      "sheet": "MEAN Rogaland igneous cx",
+      "display_antipode": false
+    },
+    "B15": {
+      "unit": "Bratton and Algon Igneous Rocks",
+      "page": "bratton_and_algon_igneous_rocks_916_18.html",
+      "aliases": [],
+      "sheet": "Bratton and Algon Igneous Rocks",
+      "display_antipode": false
+    },
+    "B16": {
+      "unit": "Blekinge-Dalarna dykes/ Group A",
+      "page": "blekinge_dalarna_dykes_group_a_943_19.html",
+      "aliases": [],
+      "sheet": "Blekinge Dalarna dykes Group A",
+      "display_antipode": false
+    },
+    "B17": {
+      "unit": "Dykes of central and southern Sweden",
+      "page": "dykes_of_central_and_southern_sweden_945_20.html",
+      "aliases": [],
+      "sheet": "Dykes of central and S sweden",
+      "display_antipode": false
+    },
+    "B18": {
+      "unit": "Blekinge-Dalarna dykes/ Group B",
+      "page": "blekinge_dalarna_dykes_group_b_971_21.html",
+      "aliases": [],
+      "sheet": "Blekinge-Dalarna dykes, Group B",
+      "display_antipode": true
+    },
+    "B19": {
+      "unit": "Central Telemark lithotectonic unit",
+      "page": "central_telemark_lithotectonic_unit_1000_22.html",
+      "aliases": [],
+      "sheet": "Central Telemark lithotectonic ",
+      "display_antipode": false
+    },
+    "B20": {
+      "unit": "Laanila-Ristijarvi Dykes",
+      "page": "laanila_ristijarvi_dykes_1044_23.html",
+      "aliases": [],
+      "sheet": "Laanila Ristijärvi Dykes",
+      "display_antipode": false
+    },
+    "B21": {
+      "unit": "Bamble lithotectonic unit",
+      "page": "bamble_lithotectonic_unit_1090_24.html",
+      "aliases": [],
+      "sheet": "Bamble lithotectonic unit",
+      "display_antipode": false
+    },
+    "B22": {
+      "unit": "Salla Dyke (width 60-100 m)",
+      "page": "salla_dyke_width_60_100_m_1122_25.html",
+      "aliases": [],
+      "sheet": "Salla Dyke width 60 100 m",
+      "display_antipode": false
+    },
+    "B23": {
+      "unit": "MEAN post-Jotnian intrusions",
+      "page": "mean_post_jotnian_intrusions_1258_26.html",
+      "aliases": [],
+      "sheet": "MEAN post-Jotnian intrusions",
+      "display_antipode": false
+    },
+    "B24": {
+      "unit": "Bornholm Group I dykes",
+      "page": "bornholm_group_i_dykes_1326_27.html",
+      "aliases": [],
+      "sheet": "Bornholm Group I dykes",
+      "display_antipode": false
+    },
+    "B25": {
+      "unit": "Mashak suite",
+      "page": "mashak_suite_1376_28.html",
+      "aliases": [],
+      "sheet": "Mashak suite",
+      "display_antipode": false
+    },
+    "B26": {
+      "unit": "Lake Ladoga basalt/ sill/ dykes",
+      "page": "lake_ladoga_basalt_sill_dykes_1452_29.html",
+      "aliases": [],
+      "sheet": "Lake Ladoga Silla+Basalta",
+      "display_antipode": false
+    },
+    "B27": {
+      "unit": "Western Dalarna intrusions",
+      "page": "western_dalarna_intrusions_1465_30.html",
+      "aliases": [],
+      "sheet": null,
+      "display_antipode": false
+    },
+    "B28": {
+      "unit": "MEAN Bunkris/Glysjon/Oje",
+      "page": "mean_bunkris_glysjon_oje_delete_see_comment_1469_31.html",
+      "aliases": [],
+      "sheet": "MEAN Bunkris Glysjon Oje NEW ME",
+      "display_antipode": false
+    },
+    "B29": {
+      "unit": "Mean 1500 (Ragunda-dykes group 1 + Strömsbro rapakivi + Strömsbro dykes +Rödö rapakivi)",
+      "page": "mean_1500_ragunda_dykes_group_1_plus_str_msbro_rapakivi_str_msbro_dykes_r_d_rapakivi_1499_32.html",
+      "aliases": [
+        "mean_1500_ragunda_dykes_group_1_stromsbro_rapakivi_stro_1499_32.html"
+      ],
+      "sheet": "Mean 1500 (Ragunda-dykes group ",
+      "display_antipode": false
+    },
+    "B30": {
+      "unit": "Ragunda Formation",
+      "page": "ragunda_formation_1506_33.html",
+      "aliases": [],
+      "sheet": "Ragunda Formation",
+      "display_antipode": false
+    },
+    "B31": {
+      "unit": "Ragunda dykes + rapakivi (group 2)",
+      "page": "ragunda_dykes_rapakivi_group_2_1510_34.html",
+      "aliases": [],
+      "sheet": "Ragunda dykes + rapakivi (group",
+      "display_antipode": false
+    },
+    "B32": {
+      "unit": "Satakunta dyke swarm -C",
+      "page": "satakunta_dyke_swarm_c_1578_36.html",
+      "aliases": [],
+      "sheet": "Satakunta dyke swarm -C (includ",
+      "display_antipode": false
+    },
+    "B33": {
+      "unit": "Åland dyke swarm",
+      "page": "land_dyke_swarm_1578_35.html",
+      "aliases": [
+        "aland_dyke_swarm_1578_35.html"
+      ],
+      "sheet": "Åland dyke swarm (includes seve",
+      "display_antipode": false
+    },
+    "B34": {
+      "unit": "Hoting basic dykes",
+      "page": "hoting_basic_dykes_1614_37.html",
+      "aliases": [],
+      "sheet": "Hoting basic dykes",
+      "display_antipode": false
+    },
+    "B35": {
+      "unit": "Häme + E-W Satakunta",
+      "page": "h_me_e_w_satakunta_1642_38.html",
+      "aliases": [
+        "hame_e_w_satakunta_1642_38.html"
+      ],
+      "sheet": "Häme + E-W Satakunta",
+      "display_antipode": false
+    },
+    "B36": {
+      "unit": "Häme dyke swarm",
+      "page": "h_me_dyke_swarm_1647_39.html",
+      "aliases": [
+        "hame_dyke_swarm_1647_39.html"
+      ],
+      "sheet": "Häme dyke swarm ",
+      "display_antipode": false
+    },
+    "B37": {
+      "unit": "Turinge gabbro-diabase",
+      "page": "turinge_gabbro_diabase_1700_40.html",
+      "aliases": [],
+      "sheet": "Turinge gabbro-diabase",
+      "display_antipode": false
+    },
+    "B38": {
+      "unit": "MEAN Ropruchey sill",
+      "page": "mean_ropruchey_sill_1751_41.html",
+      "aliases": [],
+      "sheet": "MEAN Ropruchey sill",
+      "display_antipode": false
+    },
+    "B39": {
+      "unit": "Shoksha Sandstones",
+      "page": "shoksha_sandstones_1775_42.html",
+      "aliases": [],
+      "sheet": "Shoksha Sandstones",
+      "display_antipode": false
+    },
+    "B40": {
+      "unit": "Småland intrusives -C",
+      "page": "sm_land_intrusives_c_1777_43.html",
+      "aliases": [
+        "smaland_intrusives_c_1777_43.html"
+      ],
+      "sheet": "Småland intrusives -C",
+      "display_antipode": false
+    },
+    "B41": {
+      "unit": "Hoting gabbro",
+      "page": "hoting_gabbro_1786_44.html",
+      "aliases": [],
+      "sheet": "Hoting gabbro",
+      "display_antipode": false
+    },
+    "F1": {
+      "unit": "Lake Ladoga/ Mean intr. & dykes/ A",
+      "page": "lake_ladoga_mean_intr_dykes_a_1800_45.html",
+      "aliases": [],
+      "sheet": "Lake Ladoga, Mean intr. & dykes",
+      "display_antipode": false
+    },
+    "F2": {
+      "unit": "Notträsk gabbro",
+      "page": "nottr_sk_gabbro_1806_46.html",
+      "aliases": [
+        "nottrask_gabbro_1806_46.html"
+      ],
+      "sheet": "Notträsk gabbro (C+ remove from",
+      "display_antipode": false
+    },
+    "F3": {
+      "unit": "Eastern Murmansk sills",
+      "page": "eastern_murmansk_sills_1860_47.html",
+      "aliases": [],
+      "sheet": "Eastern Murmansk sills",
+      "display_antipode": false
+    },
+    "F4": {
+      "unit": "Keuruu dykes",
+      "page": "keuruu_dykes_1869_48.html",
+      "aliases": [],
+      "sheet": "Keuruu dykes ",
+      "display_antipode": false
+    },
+    "F5": {
+      "unit": "Svecofennian gabbro intrusions",
+      "page": "svecofennian_gabbro_intrusions_1885_49.html",
+      "aliases": [],
+      "sheet": "Svecofennian gabbro intrusive",
+      "display_antipode": false
+    },
+    "Ka1": {
+      "unit": "Onega 1975 Ma Intrusions",
+      "page": "onega_1975_ma_intrusions_1976_50.html",
+      "aliases": [],
+      "sheet": "Onega 1975 Ma Intrusions",
+      "display_antipode": false
+    },
+    "Ka2": {
+      "unit": "Varpaisjärvi dolerites & basement",
+      "page": "varpaisj_rvi_dolerites_basement_2295_51.html",
+      "aliases": [
+        "varpaisjarvi_dolerites_basement_2295_51.html"
+      ],
+      "sheet": "Varpaisjärvi dolerites & baseme",
+      "display_antipode": true
+    },
+    "Ka3": {
+      "unit": "Taivalkoski 2.3 Ga dyke",
+      "page": "taivalkoski_2_3_ga_dyke_2339_52.html",
+      "aliases": [],
+      "sheet": "Taivalkoski 2.3 Ga dyke",
+      "display_antipode": false
+    },
+    "Ka4": {
+      "unit": "Kivakka intrusion",
+      "page": "kivakka_intrusion_2443_53.html",
+      "aliases": [],
+      "sheet": "Kivakka",
+      "display_antipode": false
+    },
+    "Ka5": {
+      "unit": "Karelian Dykes",
+      "page": "karelian_dykes_2446_54.html",
+      "aliases": [],
+      "sheet": "Karelian Dykes",
+      "display_antipode": true
+    },
+    "Ka6": {
+      "unit": "Mean D Burakovskaya intrusion and remagnetized Avdeev/Shalskiy dykes*",
+      "page": "mean_d_burakovskaya_intrusion_and_remagnetized_avdeev_shalskiy_dykes_2449_55.html",
+      "aliases": [
+        "mean_d_burakovskaya_intrusion_and_remagnetized_avdeev_s_2449_55.html"
+      ],
+      "sheet": "Mean D Burakovskaya intrusion a",
+      "display_antipode": false
+    },
+    "Ka7": {
+      "unit": "Mean D' Shalskiy-Deda-Gorelyi-Glubokaya dyke",
+      "page": "mean_d_shalskiy_deda_gorelyi_glubokaya_dyke_2511_56.html",
+      "aliases": [],
+      "sheet": "Mean D' Shalskiy-Deda-Gorelyi-G",
+      "display_antipode": true
+    },
+    "Ko1": {
+      "unit": "Tsuomasvarri Gabbro-Diorite Intrusion",
+      "page": "tsuomasvarri_gabbro_diorite_intrusion_1931_57.html",
+      "aliases": [],
+      "sheet": "Tsuomasvarri Gabbro-Diorite Int",
+      "display_antipode": false
+    },
+    "Ko2": {
+      "unit": "Kuetsyarvi Formation",
+      "page": "kuetsyarvi_formation_2060_58.html",
+      "aliases": [],
+      "sheet": "Kuetsyarvi",
+      "display_antipode": false
+    },
+    "S1": {
+      "unit": "Volyn-Dniestr-Bug intrusions E",
+      "page": "volyn_dniestr_bug_intrusions_1722_60.html",
+      "aliases": [],
+      "sheet": "Volyn-Dniestr-Bug intrusions gE",
+      "display_antipode": true
+    },
+    "S2": {
+      "unit": "Volyn-Dniestr-Bug intrusions C+D",
+      "page": "volyn_dniestr_bug_intrusions_1755_61.html",
+      "aliases": [],
+      "sheet": "Volyn-Dniestr-Bug gC+D",
+      "display_antipode": false
+    },
+    "S3": {
+      "unit": "Volyn-Dniestr-Bug intrusions B",
+      "page": "volyn_dniestr_bug_intrusions_2000_62.html",
+      "aliases": [],
+      "sheet": "Volyn-Dniestr-Bug intrusions gB",
+      "display_antipode": false
+    },
+    "S4": {
+      "unit": "Volyn-Dniestr-Bug intrusions A-group",
+      "page": "volyn_dniestr_bug_intrusions_a_group_2061_63.html",
+      "aliases": [],
+      "sheet": "Volyn-Dniestr-Bug intrusions gA",
+      "display_antipode": false
+    }
+  }
+}

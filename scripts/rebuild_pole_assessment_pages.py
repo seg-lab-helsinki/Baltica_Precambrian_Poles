@@ -5,6 +5,7 @@ import re
 import sys
 
 import pandas as pd
+from site_level_common import load_bindings, resolve_sheet, source_note
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -287,11 +288,17 @@ def dataframe_to_html_table(df: pd.DataFrame) -> str:
     parts.append('</div>')
     return "\n".join(parts)
 
-def build_site_level_card(sheet_name, df):
+def build_site_level_card(sheet_name, df, binding=None):
+    if sheet_name is None:
+        return '''<section class="card" id="site-level-data">
+  <h2>Site-level data</h2>
+  <p>No verified worksheet mapping is available for this pole. Site data from another unit are not substituted.</p>
+</section>'''
     table = dataframe_to_html_table(df)
     return f'''<section class="card" id="site-level-data">
   <h2>Site-level data</h2>
   {table}
+  {f'<p class="small-note">{html.escape(source_note(binding))}</p>' if binding else ''}
   <p class="small-note">
     Source workbook: <code>data/site_level_data_site_comments_added.xlsx</code>;
     sheet: <strong>{html.escape(sheet_name)}</strong>.
@@ -305,13 +312,13 @@ def build_site_level_figure_cards(sheet_name):
     direction_rel = f"../figures/site_level_examples/{slug}/direction_stereonet.png"
     vgp_globe_rel = f"../figures/site_level_examples/{slug}/vgp_globe.png"
     deenen_rel = f"../figures/site_level_examples/{slug}/deenen_psv.png"
-    return f'''
+    cards = f'''
 <section class="card" id="site-level-direction-scatter">
   <h2>Site-level direction scatter</h2>
   <p>
-    Tilt-corrected site directions for <strong>{html.escape(sheet_name)}</strong>.
+    Directions supplied in the workbook for <strong>{html.escape(sheet_name)}</strong>.
     Filled and open symbols distinguish positive and negative inclinations.
-    This plot shows the scatter of individual site directions behind the mean pole.
+    This plot shows the direction rows without adding a tilt correction or changing polarity.
   </p>
   <figure>
     <img src="{direction_rel}"
@@ -328,15 +335,16 @@ def build_site_level_figure_cards(sheet_name):
   <h2>Site-level VGPs and mean pole</h2>
   <p>
     Site-level VGPs are plotted on an orthographic globe together with the Fisher mean
-    pole and its circular A95 confidence region. This is the Laurentia-style view needed
-    to inspect the spatial scatter of the site poles.
+    of the workbook VGP rows and its circular A95 confidence region. The orange star
+    marks the separate Table 1 pole. See the table note for any whole-group antipodal
+    display or corrected-coordinate difference; original workbook values are retained.
   </p>
   <figure>
     <img src="{vgp_globe_rel}"
          alt="{html.escape(sheet_name)} VGP globe"
          style="width:100%; max-width:850px; border-radius:12px;">
     <figcaption>
-      Site-level VGPs, mean pole, and A95 confidence circle for {html.escape(sheet_name)}.
+    Workbook VGP rows, their calculated mean and A95 circle for {html.escape(sheet_name)}; orange star = Table 1 pole.
     </figcaption>
   </figure>
 </section>
@@ -345,17 +353,69 @@ def build_site_level_figure_cards(sheet_name):
   <h2>Paleosecular variation</h2>
   <p>
     The Deenen et al. (2011) diagnostic compares the pole A95 with the expected range
-    for the number of site-level VGPs. This provides a first-order PSV-style check.
+    for the number of VGP rows. This is an exploratory diagnostic only: grouped means
+    or repeated observations must be reviewed before interpreting rows as independent sites.
   </p>
   <figure>
     <img src="{deenen_rel}"
          alt="{html.escape(sheet_name)} Deenen PSV diagnostic"
          style="width:100%; max-width:850px; border-radius:12px;">
     <figcaption>
-      Deenen-style A95 versus number-of-sites diagnostic for {html.escape(sheet_name)}.
+      Exploratory A95 versus VGP-row-count diagnostic for {html.escape(sheet_name)}.
     </figcaption>
   </figure>
 </section>'''
+    # Do not publish broken image references or stale empty-data plots.
+    for section_id, relative_path in (
+        ("site-level-direction-scatter", direction_rel),
+        ("site-level-vgp-globe", vgp_globe_rel),
+        ("site-level-psv-deenen", deenen_rel),
+    ):
+        if not (ASSESS / relative_path).is_file():
+            cards = replace_section_by_id(cards, section_id, "")
+    return cards
+
+
+def sync_current_pole_information(page_text, binding):
+    """Refresh only the generated identity/summary from the current master CSV."""
+    row = binding["master"]
+    fields = [
+        ("Code", binding["code"]), ("Terrane", row.get("Terrane", "")),
+        ("Nominal age (Ma)", row.get("Age_Ma", "")),
+        ("Age (Ma)", row.get("Age (Ma)", row.get("Age_text", ""))),
+        ("Grade", row.get("Grade", row.get("Rating", ""))),
+        ("Site lon", row.get("S_LONG", "")), ("Site lat", row.get("S_LAT", "")),
+        ("Plon", row.get("P_LONG", "")), ("Plat", row.get("P_LAT", "")),
+        ("A95", row.get("A95", "")), ("Reference", row.get("Reference", "")),
+    ]
+    boxes = "".join(
+        f'<div class="info"><div class="label">{html.escape(label)}</div><div class="value">{html.escape(str(value))}</div></div>'
+        for label, value in fields
+    )
+    card = '<section class="card"><h2>Pole information</h2><div class="grid">' + boxes + '</div></section>'
+    pattern = re.compile(r'<section\b[^>]*>\s*<h2>\s*Pole information\s*</h2>.*?</section>', re.I | re.S)
+    page_text = pattern.sub(lambda match: card, page_text, count=1)
+    title = html.escape(binding["unit"])
+    page_text = re.sub(r'<h1>.*?</h1>', lambda match: '<h1>' + title + '</h1>', page_text, count=1, flags=re.S)
+    page_text = re.sub(r'<title>.*?</title>', lambda match: '<title>' + title + ' | Baltica pole assessment</title>', page_text, count=1, flags=re.S)
+    return page_text
+
+
+def legacy_redirect(old, binding):
+    """Keep old URLs valid and archive their exact previous HTML, not measurements."""
+    previous_archive = re.search(r'<textarea id="legacy-assessment-source" hidden>(.*?)</textarea>', old, re.S)
+    original = html.unescape(previous_archive[1]) if previous_archive else old
+    target = html.escape(binding["page"], quote=True)
+    unit = html.escape(binding["unit"])
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url={target}">
+<title>{unit} — current assessment</title></head><body>
+<p>This legacy URL now opens the current assessment: <a href="{target}">{unit}</a>.</p>
+<textarea id="legacy-assessment-source" hidden>{html.escape(original)}</textarea>
+</body></html>
+'''
 
 
 def replace_section_by_id(page_text, section_id, replacement):
@@ -393,7 +453,12 @@ def replace_site_level_content(page_text, new_card, figure_cards):
         "site-level-vgp-globe",
         "site-level-psv-deenen",
     ]:
-        page_text = replace_section_by_id(page_text, sid, "")
+        # Consume the old card's surrounding whitespace too, so repeated
+        # rebuilds do not append blank lines indefinitely.
+        page_text = re.sub(
+            rf'\s*<section[^>]*id=["\']{re.escape(sid)}["\'][^>]*>.*?</section>\s*',
+            '\n', page_text, flags=re.IGNORECASE | re.DOTALL,
+        )
 
     site_match = re.search(
         r'<section[^>]*id=["\']site-level-data["\'][^>]*>.*?</section>',
@@ -402,7 +467,8 @@ def replace_site_level_content(page_text, new_card, figure_cards):
     )
     if site_match:
         end = site_match.end()
-        page_text = page_text[:end] + "\n" + figure_cards + "\n" + page_text[end:]
+        cards = figure_cards.strip()
+        page_text = page_text[:end] + "\n" + (cards + "\n" if cards else "") + page_text[end:].lstrip()
     else:
         pos = page_text.lower().rfind("</main>")
         if pos != -1:
@@ -419,57 +485,38 @@ def main():
         print(f"Missing pole_assessments folder: {ASSESS}")
         sys.exit(1)
 
-    match = read_match_table(MATCH)
-    match.columns = [str(c).strip() for c in match.columns]
-
-    pole_col = pick_col(match, ["pole_id", "Pole ID", "id"])
-    unit_col = pick_col(match, ["unit", "rockname", "ROCKNAME", "name"])
-    sheet_col = pick_col(match, ["sheet_name", "sheet", "excel_sheet", "matched_sheet"])
-    if sheet_col is None:
-        raise KeyError("pole_sheet_match.csv must contain sheet_name or matched_sheet column.")
-
+    bindings = load_bindings(REPO)
     xl = pd.ExcelFile(WORKBOOK)
-    sheet_lookup = {norm(s): s for s in xl.sheet_names}
     html_files = list(ASSESS.glob("*.html"))
-
     updated = 0
     skipped = 0
-
-    for _, row in match.iterrows():
-        sheet_requested = row.get(sheet_col, "")
-        if pd.isna(sheet_requested) or str(sheet_requested).strip() == "":
+    for code, binding in bindings.items():
+        sheet_name = resolve_sheet(binding["sheet"], xl.sheet_names)
+        if sheet_name is None:
+            df = pd.DataFrame()
             skipped += 1
-            continue
-
-        sheet_key = norm(sheet_requested)
-        if sheet_key not in sheet_lookup:
-            print(f"Sheet not found in workbook, skipping: {sheet_requested}")
-            skipped += 1
-            continue
-
-        sheet_name = sheet_lookup[sheet_key]
-        pole_id = row.get(pole_col, "") if pole_col else ""
-        unit = row.get(unit_col, "") if unit_col else sheet_name
-        page = find_matching_html(pole_id, unit, html_files)
-
-        if page is None:
-            print(f"No matching HTML page found for sheet: {sheet_name} / pole_id: {pole_id}")
-            skipped += 1
-            continue
-
-        df = pd.read_excel(WORKBOOK, sheet_name=sheet_name)
-        df = clean_dataframe_for_html(df)
-        new_card = build_site_level_card(sheet_name, df)
-        fig_cards = build_site_level_figure_cards(sheet_name)
-
-        old = page.read_text(encoding="utf-8", errors="ignore")
-        new = replace_site_level_content(old, new_card, fig_cards)
-        if new != old:
-            page.write_text(new, encoding="utf-8")
-            print(f"Updated page: {page.name} from sheet {sheet_name}")
-            updated += 1
         else:
-            print(f"No change: {page.name}")
+            df = clean_dataframe_for_html(pd.read_excel(xl, sheet_name=sheet_name))
+        new_card = build_site_level_card(sheet_name, df, binding)
+        fig_cards = build_site_level_figure_cards(sheet_name) if sheet_name and not df.empty else ""
+        # Refresh the canonical page, and forward old/bookmarked aliases below.
+        for filename in [binding["page"]]:
+            page = ASSESS / filename
+            old = page.read_text(encoding="utf-8", errors="ignore")
+            new = replace_site_level_content(old, new_card, fig_cards)
+            new = sync_current_pole_information(new, binding)
+            if new != old:
+                page.write_text(new, encoding="utf-8")
+                print(f"Updated {code}: {page.name} from {sheet_name or 'no verified worksheet'}")
+                updated += 1
+        for filename in binding.get("aliases", []):
+            page = ASSESS / filename
+            old = page.read_text(encoding="utf-8", errors="ignore")
+            new = legacy_redirect(old, binding)
+            if new != old:
+                page.write_text(new, encoding="utf-8")
+                updated += 1
+    xl.close()
 
     # Apply visibility to ALL existing pages, including unmatched/empty sheets.
     # Nothing inside the optional cards is removed, even on repeated rebuilds.

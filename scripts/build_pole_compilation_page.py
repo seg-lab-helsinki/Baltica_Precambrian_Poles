@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 import pandas as pd
+from site_level_common import assessment_href
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -85,6 +86,9 @@ def read_csv_flexible(path):
 
 def find_assessment_page(unit, age=None, pole_dir=None, code=None):
     """Keep the existing unit-based links, but never choose an ambiguous match."""
+    if code is not None:
+        repo = Path(pole_dir).parent if pole_dir is not None else REPO
+        return assessment_href(code, unit, repo)
     pole_dir = Path(pole_dir) if pole_dir is not None else REPO / "pole_assessments"
     if not pole_dir.is_dir():
         return ""
