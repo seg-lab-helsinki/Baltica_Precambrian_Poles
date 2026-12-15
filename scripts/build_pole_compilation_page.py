@@ -204,6 +204,7 @@ def build_page(frame, pole_dir=None):
         ) + " " + age_with_error
 
         # Exactly eleven cells, in the same order as HEADINGS.
+        reference_text = re.sub(r"\)\s*in\b", ") in", safe(row["Reference"]))
         cells = [
             ("code", code),
             ("unit", unit_html),
@@ -215,10 +216,11 @@ def build_page(frame, pole_dir=None):
             ("", fmt_num(row["P_LONG"], 2)),
             ("", fmt_num(row["A95"], 2)),
             ("", f'<span class="badge {grade_class}">{safe(grade)}</span>'),
+            
             ("ref",
-             safe(row["Reference"]).split(" age:")[0].replace(",", "<br>")
+             reference_text.split(" age:")[0].replace(",", "<br>")
              + (
-                "<br>Age: " + safe(row["Reference"]).split(" age:", 1)[1].replace(",", " ")
+                "<br>Age: " + reference_text.split(" age:", 1)[1].replace(",", " ")
                  if " age:" in safe(row["Reference"])
                  else ""
              )
