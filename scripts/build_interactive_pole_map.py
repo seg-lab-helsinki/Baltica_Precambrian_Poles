@@ -613,7 +613,7 @@ def main():
       h2 {{ font-size:32px; }}
       .map-frame {{ height:700px; }}
     }}
-    nav summary }}
+    nav summary {{
  display:block;
  color:#06152f;
  font-weight:650;
@@ -622,16 +622,14 @@ def main():
  cursor:pointer;
  margin:3px 0;
 }}
-
-.assessment-list }}
+.assessment-list {{
  max-height:330px;
  overflow:auto;
  border-left:2px solid #e2e8f0;
  margin-left:12px;
  padding-left:8px;
 }}
-
-.assessment-list a }}
+nav .assessment-list a {{
  font-size:13px;
  padding:6px 8px;
  color:#334155;
