@@ -527,6 +527,7 @@ def main():
         new = new.replace('font-weight:500;cursor:pointer;', 'font-weight:650;cursor:pointer;')
         new = new.replace('<span class="small-logo">Working database prototype</span>', '')
         new = new.replace('font-size:20px;margin-bottom:28px;', 'font-size:24px;margin-bottom:28px;')
+        new = new.replace('../pages/resources.htmlResources</a>', '../pages/references.htmlReferences</a>\n../pages/resources.htmlResources</a>')
         if new != old:
             page.write_text(new, encoding="utf-8")
             visibility_updates += 1
