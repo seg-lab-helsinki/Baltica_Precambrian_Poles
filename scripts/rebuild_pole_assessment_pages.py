@@ -533,6 +533,7 @@ def main():
         new = new.replace('font-weight:500;cursor:pointer;', 'font-weight:650;cursor:pointer;')
         new = new.replace('<span class="small-logo">Working database prototype</span>', '')
         new = new.replace('font-size:20px;margin-bottom:28px;', 'font-size:24px;margin-bottom:28px;')
+        new = new.replace('color:#1e3a8a;font-weight:900;letter-spacing:.02em;line-height:1.12;', 'color:#0c3c90;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;letter-spacing:.02em;line-height:1.05;')
         if 'href="../pages/references.html"' not in new:
             new = new.replace('<a href="../pages/resources.html">Resources</a>', '<a href="../pages/references.html">References</a>\n<a href="../pages/resources.html">Resources</a>')
             if new != old:
