@@ -381,13 +381,18 @@ def sync_current_pole_information(page_text, binding):
     row = binding["master"]
     pole_id = binding["unit"]
     fields = [
-        ("Code", binding["code"]), ("Pole ID", pole_id), ("Terrane", row.get("Terrane", "")),
+        ("Code", binding["code"]),
+        ("Pole ID", pole_id),
+        ("Terrane", row.get("Terrane", "")),
         ("Nominal age (Ma)", row.get("Age_Ma", "")),
         ("Age (Ma)", row.get("Age (Ma)", row.get("Age_text", ""))),
         ("Grade", row.get("Grade", row.get("Rating", ""))),
-        ("Site lon", row.get("S_LONG", "")), ("Site lat", row.get("S_LAT", "")),
-        ("Plon", row.get("P_LONG", "")), ("Plat", row.get("P_LAT", "")),
-        ("A95", row.get("A95", "")), ("Reference", row.get("Reference", "")),
+        ("Site lon", row.get("S_LONG", "")),
+        ("Site lat", row.get("S_LAT", "")),
+        ("Plon", row.get("P_LONG", "")),
+        ("Plat", row.get("P_LAT", "")),
+        ("A95", row.get("A95", "")),
+        ("Reference", row.get("Reference", "")),
     ]
     boxes = "".join(
         f'<div class="info"><div class="label">{html.escape(label)}</div><div class="value">{html.escape(str(value))}</div></div>'
