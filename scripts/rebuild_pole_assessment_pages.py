@@ -379,8 +379,9 @@ def build_site_level_figure_cards(sheet_name):
 def sync_current_pole_information(page_text, binding):
     """Refresh only the generated identity/summary from the current master CSV."""
     row = binding["master"]
+    pole_id = Path(binding["page"]).stem.rsplit("_", 1)[0]
     fields = [
-        ("Code", binding["code"]), ("Terrane", row.get("Terrane", "")),
+        ("Code", binding["code"]), ("Pole ID", pole_id), ("Terrane", row.get("Terrane", "")),
         ("Nominal age (Ma)", row.get("Age_Ma", "")),
         ("Age (Ma)", row.get("Age (Ma)", row.get("Age_text", ""))),
         ("Grade", row.get("Grade", row.get("Rating", ""))),
