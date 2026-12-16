@@ -524,6 +524,9 @@ def main():
     for page in html_files:
         old = page.read_text(encoding="utf-8", errors="ignore")
         new = apply_optional_section_visibility(old)
+        new = new.replace('font-weight:500;cursor:pointer;', 'font-weight:650;cursor:pointer;')
+        new = new.replace('<span class="small-logo">Working database prototype</span>', '')
+        new = new.replace('font-size:20px;margin-bottom:28px;', 'font-size:24px;margin-bottom:28px;')
         if new != old:
             page.write_text(new, encoding="utf-8")
             visibility_updates += 1
