@@ -181,8 +181,20 @@ def build_page(frame, pole_dir=None):
     if known_errors.lt(0).any() or not known_errors.map(math.isfinite).all():
         raise ValueError("Age_error_Ma must contain finite, nonnegative values.")
 
-    frame = frame.sort_values(["Age_Ma", "Terrane", "Code"], kind="stable")
-    rows = []
+    paper_codes = (
+        [f"B{i}" for i in range(1, 42)]
+        + [f"F{i}" for i in range(1, 6)]
+        + [f"Ka{i}" for i in range(1, 8)]
+        + [f"Ko{i}" for i in range(1, 3)]
+        + [f"S{i}" for i in range(1, 5)]
+    )
+    paper_rank = {code: position for position, code in enumerate(paper_codes)}
+    unknown_codes = set(frame["Code"]) - set(paper_rank)
+    if unknown_codes:
+        raise ValueError(f"Review Table 1 order for these codes: {sorted(unknown_codes)}")
+    frame = frame.sort_values(
+        "Code", key=lambda col: col.map(paper_rank), kind="stable"
+    )    rows = []
     links = 0
     for _, row in frame.iterrows():
         unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
