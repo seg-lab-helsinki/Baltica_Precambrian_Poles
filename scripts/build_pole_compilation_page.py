@@ -194,7 +194,8 @@ def build_page(frame, pole_dir=None):
         raise ValueError(f"Review Table 1 order for these codes: {sorted(unknown_codes)}")
     frame = frame.sort_values(
         "Code", key=lambda col: col.map(paper_rank), kind="stable"
-    )    rows = []
+    )    
+    rows = []
     links = 0
     for _, row in frame.iterrows():
         unit = "" if pd.isna(row["Unit"]) else str(row["Unit"])
