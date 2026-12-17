@@ -138,6 +138,8 @@ def apply_optional_section_visibility(page_text):
 
 PREFERRED_COLUMNS = [
     "site",
+    "slat",
+    "slong",
     "dir_dec",
     "dir_inc",
     "dir_k",
