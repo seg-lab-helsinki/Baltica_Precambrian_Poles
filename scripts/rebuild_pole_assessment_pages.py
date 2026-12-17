@@ -263,6 +263,8 @@ def dataframe_to_html_table(df: pd.DataFrame) -> str:
 
     display_names = {
         "site": "Site",
+        "slat": "Slat",
+    "slong": "Slong",
         "dir_dec": "Dec (\u00B0)",
         "dir_inc": "Inc (\u00B0)",
         "dir_k": "k",
@@ -283,7 +285,11 @@ def dataframe_to_html_table(df: pd.DataFrame) -> str:
     for _, row in df.iterrows():
         parts.append('<tr>')
         for c in df.columns:
-            parts.append(f"<td>{html.escape(fmt_value(row[c]))}</td>")
+            if norm(c) in ("slat", "slong", "slon") and pd.notna(row[c]):
+                value = f"{float(row[c]):.4f}"
+            else:
+                value = fmt_value(row[c])
+            parts.append(f"<td>{html.escape(value)}</td>")
         parts.append('</tr>')
     parts.append('</tbody>')
     parts.append('</table>')
