@@ -508,7 +508,6 @@ def main():
     bindings = load_bindings(REPO)
     xl = pd.ExcelFile(WORKBOOK)
     html_files = list(ASSESS.glob("*.html"))
-    print(f"Found {len(html_files)} assessment HTML files in {ASSESS}")
     updated = 0
     skipped = 0
     for code, binding in bindings.items():
