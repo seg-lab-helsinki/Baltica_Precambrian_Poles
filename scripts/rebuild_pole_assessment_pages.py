@@ -554,7 +554,7 @@ def main():
         new = new.replace('<span class="small-logo">Working database prototype</span>', '')
         new = new.replace('font-size:20px;margin-bottom:28px;', 'font-size:24px;margin-bottom:28px;')
         new = re.sub(r'\.logo\s*\{[^}]*\}', '.logo{display:block;text-decoration:none;color:#0c3c90;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:700;letter-spacing:.02em;line-height:1.05;font-size:24px;margin-bottom:28px;text-transform:uppercase;}', new)
-         if 'href="../pages/references.html"' not in new:
+        if 'href="../pages/references.html"' not in new:
             new = new.replace('<a href="../pages/resources.html">Resources</a>', '<a href="../pages/references.html">References</a>\n<a href="../pages/resources.html">Resources</a>')
         if new != old:
             page.write_text(new, encoding="utf-8")
