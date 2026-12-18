@@ -542,6 +542,10 @@ def main():
     for page in html_files:
         old = page.read_text(encoding="utf-8", errors="ignore")
         new = apply_optional_section_visibility(old)
+         new = new.replace(
+            'href="../index.html#pole-compilation"',
+            'href="../pages/pole_compilation.html"'
+        )
         new = re.sub(
             r'(<div\b[^>]*class=["\'][^"\']*\blabel\b[^"\']*["\'][^>]*>)\s*Rating\s*(</div>)',
             r'\1Grade\2',
