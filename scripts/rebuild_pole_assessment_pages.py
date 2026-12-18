@@ -219,7 +219,11 @@ def clean_dataframe_for_html(df: pd.DataFrame) -> pd.DataFrame:
     rename = {}
     for c in df.columns:
         cn = norm(c)
-        if cn in ["dec_ti", "dec", "d", "dir_dec_deg"]:
+        if cn == "slat":
+            rename[c] = "slat"
+        elif cn in ["slon", "slong"]:
+            rename[c] = "slong"
+        elif cn in ["dec_ti", "dec", "d", "dir_dec_deg"]:
             rename[c] = "dir_dec"
         elif cn in ["inc_ti", "inc", "i", "dir_inc_deg"]:
             rename[c] = "dir_inc"
