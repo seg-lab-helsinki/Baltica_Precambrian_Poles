@@ -291,6 +291,8 @@ def dataframe_to_html_table(df: pd.DataFrame) -> str:
         for c in df.columns:
             if norm(c) in ("slat", "slong", "slon") and pd.notna(row[c]):
                 value = f"{float(row[c]):.4f}"
+            elif norm(c) in ("vgp_lat", "vgp_lon") and pd.notna(row[c]):
+                value = f"{float(row[c]):.1f}"
             else:
                 value = fmt_value(row[c])
             parts.append(f"<td>{html.escape(value)}</td>")
